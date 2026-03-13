@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>library comic</title>
+
+    <!-- Kết nối CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="./images/qqq.png" alt="Library Comic Logo">
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <!-- Menu bên trái -->
+    <nav class="menu">
+
+        <a href="./index.html">Menu</a>
+        <a href="./theodoi.html">Theo dõi</a>
+        <a href="./lichsu.html">Lịch sử</a>
+
+        <!-- Dropdown thể loại -->
+        <div class="dropdown">
+
+            <a href="#" class="dropbtn">Thể loại</a>
+
+            <div class="dropdown-content">
+
+                <a href="#" data-filter="all">Tất cả</a>
+                <a href="#" data-filter="action">Hành động</a>
+                <a href="#" data-filter="adventure">Phiêu lưu</a>
+                <a href="#" data-filter="isekai">Isekai</a>
+                <a href="#" data-filter="romance">Romance</a>
+                <a href="#" data-filter="comedy">Hài</a>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- Thanh tìm kiếm -->
+    <!-- nút kính lúp -->
+    <span class="search-icon" onclick="toggleSearch()">🔍</span>
+
+    <!-- ô tìm kiếm -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm truyện...">
+    </div>
+
+    <!-- Nút sáng tối -->
+    <div class="theme-toggle">
+        <button id="lightBtn">💡</button>
+    </div>
+
+    <!-- Đăng nhập -->
+    <div class="account" id="menuAccount">
+        <a href="#" onclick="openRegister()">Đăng ký</a>
+        <a href="#" onclick="openLogin()">Đăng nhập</a>
+    </div>
+
+</header>
+<!-- ===== BANNER QUẢNG CÁO ===== -->
+
+<section class="banner">
+
+<img src="./images/z7594163343378_01ab7d770d30e968a7b3f6b70296fba4.jpg" alt="One Punch Man Banner">
+
+</section>
+<!-- ================= NỘI DUNG ================= -->
+<main>
+
+<h1>Trang Truyện Anime</h1>
+
+<div class="manga-list">
+
+<a href="xap xuất ngũ.html" class="manga-link" data-genre="isekai action"
+onclick="saveHistory('Sắp Xuất Ngũ Thì Isekai','./images/poste1.jpg','xap xuất ngũ.html')">
+<div class="manga-card">
+<img src="./images/poste1.jpg">
+<div class="manga-title">Sắp Xuất Ngũ Thì Isekai</div>
+<div class="manga-chapter">Chapter 2</div>
+</div>
+</a>
+
+<a href="friendzone.html" class="manga-link" data-genre="romance"
+onclick="saveHistory('Friend Zone','./images/fiend zone.jpg','friendzone.html')">
+<div class="manga-card">
+<img src="./images/fiend zone.jpg">
+<div class="manga-title">Friend Zone</div>
+<div class="manga-chapter">Chapter 2</div>
+</div>
+</a>
+
+<a href="./dandadan.html" class="manga-link" data-genre="action comedy"
+onclick="saveHistory('Dandadan','./images/dandadan.jpg','dandadan.html')">
+<div class="manga-card">
+<img src="./images/dandadan.jpg">
+<div class="manga-title">Dandadan</div>
+<div class="manga-chapter">Chapter 2</div>
+</div>
+</a>
+
+<a href="./Bậc Thầy Thiết Kế Điền Trang.html" class="manga-link" data-genre="isekai comedy"
+onclick="saveHistory('Bậc Thầy Thiết Kế Điền Trang','./images/bttdt.jpg','./Bậc Thầy Thiết Kế Điền Trang.html')">
+<div class="manga-card">
+<img src="./images/bttdt.jpg">
+<div class="manga-title">Bậc Thầy Thiết Kế Điền Trang</div>
+<div class="manga-chapter">Chapter 2</div>
+</div>
+</a>
+
+<a href="./Vùng Đất Sương Mù.html" class="manga-link" data-genre="adventure"
+onclick="saveHistory('Vùng Đất Sương Mù','./images/limpo.jpg','./Vùng Đất Sương Mù.html')">
+<div class="manga-card">
+<img src="./images/limpo.jpg">
+<div class="manga-title">Vùng Đất Sương Mù</div>
+<div class="manga-chapter">Chapter 2</div>
+</div>
+</a>
+
+</div>
+
+</main>
+<!-- ===== LOGIN BOX ===== -->
+
+<div id="loginBox" class="auth-box">
+
+<span class="close-auth" onclick="closeAuth()">✖</span>
+
+<h2>Đăng nhập</h2>
+
+<input id="loginUser" placeholder="Tên tài khoản">
+
+<input id="loginPass" type="password" placeholder="Mật khẩu">
+
+<button onclick="login()">Đăng nhập</button>
+
+</div>
+
+
+<!-- ===== REGISTER BOX ===== -->
+
+<div id="registerBox" class="auth-box">
+
+<span class="close-auth" onclick="closeAuth()">✖</span>
+
+<h2>Đăng ký</h2>
+
+<input id="regUser" placeholder="Tên tài khoản">
+
+<input id="regPass" type="password" placeholder="Mật khẩu">
+
+<button onclick="register()">Đăng ký</button>
+
+</div>
+<!-- ================= FOOTER ================= -->
+<footer>
+
+<p>© 2026 Anime Web Demo</p>
+
+</footer>
+
+<!-- JS -->
+<script src="./js/script.js"></script>
+
+</body>
+</html>

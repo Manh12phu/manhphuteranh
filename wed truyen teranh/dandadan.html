@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chi tiết truyện</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+<!-- ===== HEADER (giữ giống index) ===== -->
+
+<!-- ================= HEADER ================= -->
+<header>
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="./images/qqq.png" alt="Library Comic Logo">
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <!-- Menu bên trái -->
+    <nav class="menu">
+
+        <a href="./index.html">Menu</a>
+        <a href="./theodoi.html">Theo dõi</a>
+        <a href="./lichsu.html">Lịch sử</a>
+
+        <!-- Dropdown thể loại -->
+        <div class="dropdown">
+
+            <a href="#" class="dropbtn">Thể loại</a>
+
+            <div class="dropdown-content">
+
+                <a href="#" data-filter="all">Tất cả</a>
+                <a href="#" data-filter="action">Hành động</a>
+                <a href="#" data-filter="adventure">Phiêu lưu</a>
+                <a href="#" data-filter="isekai">Isekai</a>
+                <a href="#" data-filter="romance">Romance</a>
+                <a href="#" data-filter="comedy">Hài</a>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- Thanh tìm kiếm -->
+    <!-- nút kính lúp -->
+    <span class="search-icon" onclick="toggleSearch()">🔍</span>
+
+    <!-- ô tìm kiếm -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm truyện...">
+    </div>
+
+    <!-- Nút sáng tối -->
+    <div class="theme-toggle">
+        <button id="lightBtn">💡</button>
+    </div>
+
+    <!-- Đăng nhập -->
+    <div class="account" id="menuAccount">
+        <a href="#" onclick="openRegister()">Đăng ký</a>
+        <a href="#" onclick="openLogin()">Đăng nhập</a>
+    </div>
+
+</header>
+
+<!-- ===== NỘI DUNG TRUYỆN ===== -->
+
+<section class="manga-detail">
+
+<img src="./images/dandadan.jpg " class="detail-img">
+
+<div class="detail-info">
+
+<h1 class="detail-title">dandadan</h1>
+
+<p><span>Tác giả:</span> Đang cập nhật</p>
+
+<p><span>Thể loại:</span> 
+<span class="tag">Comedy</span>
+<span class="tag">Drama</span>
+<span class="tag">Fantasy</span>
+<span class="tag">Webtoon</span>
+</p>
+
+<p><span>Tình trạng:</span> Đang cập nhật</p>
+
+<p class="desc">
+cuộc sống hằng ngày của cậu học sinh
+</p>
+
+<button class="follow-btn"
+onclick="followManga('dandadan','./images/dandadan.jpg','./dandadan.html')">
+⭐ Theo dõi
+</button>
+
+</div>
+
+</section>
+<!-- ===== DANH SÁCH CHAPTER ===== -->
+
+<section class="chapter-list">
+
+<h2>Danh sách chương</h2>
+
+<div class="chapters">
+
+<a href="./chapter3botruyen1.html" class="chapter-item">
+<span class="chapter-name">Chapter 1:sự ngặp ngỡ</span>
+
+</a>
+
+<a href="./chapter3botruyen2.html" class="chapter-item">
+<span class="chapter-name">Chapter 2: alien đấu sumo</span>
+
+</a>
+
+</div>
+
+</section>
+<!-- ===== FOOTER ===== -->
+
+<footer>
+<p>© 2026 Anime Web</p>
+<script src="./js/script.js"></script>
+</footer>
+
+</body>
+</html>

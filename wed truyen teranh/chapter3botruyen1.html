@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<title>Đọc truyện</title>
+
+<link rel="stylesheet" href="./css/style.css">
+
+</head>
+<!-- ================= HEADER ================= -->
+<header>
+
+    <!-- Logo -->
+    <div class="logo">
+        library comic
+    </div>
+
+    <!-- Menu bên trái -->
+    <nav class="menu">
+
+        <a href="./index.html">Menu</a>
+        <a href="#">Theo dõi</a>
+        <a href="#">Lịch sử</a>
+
+        <!-- Dropdown thể loại -->
+<div class="dropdown">
+
+<a href="#" class="dropbtn">Thể loại</a>
+
+<div class="dropdown-content">
+
+<a href="#" data-filter="all">Tất cả</a>
+<a href="#" data-filter="action">Hành động</a>
+<a href="#" data-filter="adventure">Phiêu lưu</a>
+<a href="#" data-filter="isekai">Isekai</a>
+<a href="#" data-filter="romance">Romance</a>
+<a href="#" data-filter="comedy">Hài</a>
+
+</div>
+</div>
+
+</div>
+    </nav>
+
+    <!-- Thanh tìm kiếm -->
+<div class="search">
+<input type="text" id="searchInput" placeholder="Tìm truyện...">
+</div>
+    <!-- ===== NÚT BÓNG ĐÈN CHỈNH SÁNG ===== -->
+<div class="theme-toggle">
+
+<button id="lightBtn">💡</button>
+
+</div>
+
+    <!-- Đăng nhập -->
+    <div class="account">
+
+        <a href="#">Đăng ký</a>
+        <a href="#">Đăng nhập</a>
+
+    </div>
+
+</header>
+<body>
+
+<!-- ===== THANH ĐIỀU HƯỚNG CHƯƠNG ===== -->
+
+<div class="chapter-nav">
+
+<a href="./index.html">Trang Chủ</a>
+
+<span>></span>
+
+<a href="./dandadan.html">dandadan</a>
+
+<span>></span>
+
+<span class="chapter-title">Chương 1</span>
+
+</div>
+
+
+
+
+<!-- NÚT CHƯƠNG -->
+<div class="chapter-buttons">
+
+<button id="prevBtn">⟨ Trước</button>
+
+<button id="listBtn">☰ Chương</button>
+
+<button id="nextBtn">Sau ⟩</button>
+
+</div>
+<!-- DANH SÁCH CHƯƠNG POPUP -->
+
+<div id="chapterList" class="chapter-popup">
+
+<a href="./chapter3botruyen1.html">Chương 1</a>
+<a href="./chapter3botruyen2.html">Chương 2</a>
+
+</div>
+
+
+<!-- ===== NỘI DUNG TRUYỆN ===== -->
+
+<div class="chapter-content"
+id="chapterImages"
+data-manga="dandadan"
+data-chapter="chapter1"
+data-pages="62">
+</div>
+
+<div class="comment-section">
+
+<h2>💬 Bình luận</h2>
+
+<div class="comment-input">
+
+<input type="text" id="nameInput" placeholder="Tên của bạn">
+
+<textarea id="commentInput" placeholder="Viết bình luận..."></textarea>
+
+<button onclick="addComment()">Gửi</button>
+
+</div>
+
+<div id="commentList"></div>
+
+</div>
+<!-- JS -->
+<script src="./js/script.js"></script>
+</body>
+</html>

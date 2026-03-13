@@ -1,0 +1,1225 @@
+/* ================= CÀI ĐẶT CHUNG ================= */
+
+body{
+    margin:0;
+    font-family: Arial;
+    background:#111;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:nowrap;   /* sửa ở đây */
+    
+    padding:10px 20px;
+    
+    background:#1a1a1a;
+    border-bottom:2px solid #ff4c4c;
+    
+    z-index:1001;
+    }
+/* ================= LOGO ================= */
+
+.logo img{
+    height:70px;
+    cursor:pointer;
+    }
+    
+
+/* ================= MENU ================= */
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    }
+
+/* link menu */
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    padding:8px 14px;
+    border-radius:6px;
+    transition:0.3s;
+    }
+
+/* hiệu ứng hover */
+
+
+.menu a:hover{
+    background:#ff4c4c;
+    }
+
+/* ================= DROPDOWN ================= */
+
+/* ===== MENU ===== */
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    position:relative;
+z-index:1000;
+}
+
+/* menu link */
+
+.menu a{
+
+    display:inline-block;
+    padding:10px 15px;
+
+    color:white;
+    text-decoration:none;
+
+    border-radius:6px;
+
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#ff4c4c;
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown{
+    position:relative;
+    }
+    
+    .dropdown-content{
+    display:none;
+    position:absolute;
+    background:#222;
+    top:38px;
+    min-width:160px;
+    border-radius:6px;
+    overflow:hidden;
+    }
+    
+    .dropdown-content a{
+    display:block;
+    padding:10px;
+    }
+    
+    .dropdown-content a:hover{
+    background:#ff4c4c;
+    }
+    
+    .dropdown:hover .dropdown-content{
+    display:block;
+    }
+/* ================= SEARCH ================= */
+.search{
+    position:relative;
+    }
+    
+    .search-icon{
+    font-size:20px;
+    cursor:pointer;
+    }
+    
+    /* khung tìm kiếm */
+    
+    .search-box{
+    position:absolute;
+    top:40px;       /* bật xuống dưới */
+    right:0;
+    
+    background:#1a1a1a;
+    padding:8px;
+    
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+    
+    display:none;
+    }
+    
+    /* input */
+    
+    .search-box input{
+    width:200px;
+    padding:8px 10px;
+    
+    border:none;
+    border-radius:6px;
+    }
+    
+    /* khi mở */
+    
+    .search.show .search-box{
+    display:block;
+    }
+/* ================= ACCOUNT ================= */
+
+.account{
+    display:flex;
+    align-items:center;
+    gap:12px;   /* khoảng cách giữa 2 nút */
+    margin-left:15px;
+}
+
+.account a{
+text-decoration:none;
+color:white;
+padding:8px 16px;   /* tăng không gian trong nút */
+border-radius:8px;
+background:#ff4c4c;
+font-size:14px;
+    }
+
+/* ================= MAIN ================= */
+
+main{
+
+    padding:50px;
+
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    background:#1a1a1a;
+
+    text-align:center;
+
+    padding:20px;
+
+    margin-top:300px;
+
+}
+/* ===== NÚT BÓNG ĐÈN ===== */
+
+.theme-toggle button{
+    font-size:18px;
+    background:#333;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+    }
+    
+    .theme-toggle button:hover{
+    background:#ff4c4c;
+    }
+
+/* ===== LIGHT MODE ===== */
+
+.light-mode{
+background:#f4f4f4;
+color:#222;
+}
+
+/* ===== THANH MENU ===== */
+
+.light-mode header{
+
+background:orange;
+border-bottom:3px solid gold;
+
+}
+
+/* menu chữ */
+
+.light-mode .menu a{
+
+color:black;
+border:1px solid gold;
+
+}
+
+/* nút đăng nhập đăng ký */
+
+.light-mode .account a{
+
+background:orange;
+color:black;
+border:1px solid gold;
+
+}
+
+/* ===== HOVER ===== */
+
+.light-mode .menu a:hover,
+.light-mode .account a:hover{
+
+background:black;
+color:white;
+
+}
+
+/* ===== DROPDOWN ===== */
+
+.light-mode .dropdown-content{
+
+background:rgb(255, 106, 0);
+border:1px solid gold;
+
+}
+
+.light-mode .dropdown-content a{
+
+color:black;
+
+}
+
+.light-mode .dropdown-content a:hover{
+
+background:black;
+color:white;
+
+}
+/* ===== BANNER QUẢNG CÁO ===== */
+
+.banner{
+width:100%;
+display:flex;
+justify-content:center;
+margin-top:20px;
+
+position:relative;
+z-index:1;
+}
+
+/* hình banner */
+
+.banner img{
+
+width:90%;
+
+max-height:300px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+
+transition:0.3s;
+
+}
+
+/* hover */
+
+.banner img:hover{
+
+transform:scale(1.02);
+
+}
+/* danh sách truyện */
+
+.manga-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:25px;
+    justify-items:center;
+    padding:20px;
+    }
+/* CARD TRUYỆN */
+
+.manga-card{
+    width:100%;
+    max-width:150px;
+    transition:0.3s;
+    cursor:pointer;
+    }
+
+/* ảnh */
+
+.manga-card img{
+    width:100%;
+    aspect-ratio:2/3;
+    object-fit:cover;
+    border-radius:10px;
+    }
+
+
+/* tên truyện */
+
+.manga-title{
+
+font-size:14px;
+
+margin-top:8px;
+
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+
+}
+
+/* chương */
+
+.manga-chapter{
+
+font-size:12px;
+
+color:gray;
+
+}
+
+/* ===== HIỆU ỨNG HOVER ===== */
+
+.manga-card:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 12px 25px rgba(0,0,0,0.5);
+
+}
+/* ===== KHU CHI TIẾT TRUYỆN ===== */
+
+.manga-detail{
+
+display:flex;
+
+gap:40px;
+
+padding:40px;
+
+max-width:1000px;
+
+margin:auto;
+
+background:#1e1e1e;
+
+border-radius:15px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+
+}
+
+/* ảnh */
+
+.detail-img{
+
+width:260px;
+
+border-radius:12px;
+
+}
+
+/* thông tin */
+
+.detail-info{
+
+color:white;
+
+}
+
+/* tiêu đề */
+
+.detail-title{
+
+color:orange;
+
+margin-bottom:15px;
+
+}
+
+/* label */
+
+.detail-info span{
+
+font-weight:bold;
+
+color:gold;
+
+}
+
+/* tag thể loại */
+
+.tag{
+
+background:#333;
+
+color:white;
+
+padding:4px 8px;
+
+border-radius:6px;
+
+font-size:12px;
+
+margin-right:5px;
+
+display:inline-block;
+
+margin-top:5px;
+
+}
+
+/* mô tả */
+
+.desc{
+
+margin-top:15px;
+
+color:#ccc;
+
+line-height:1.6;
+
+}
+a {
+    text-decoration: none; /* bỏ gạch chân */
+    color: rgb(255, 255, 255); /* đổi màu chữ */
+}
+/* ===== KHUNG CHAPTER ===== */
+
+.chapter-list{
+width: 80%;
+margin: 40px auto;
+background: #1b1b1b;
+padding: 20px;
+border-radius: 10px;
+color: white;
+}
+
+.chapter-list h2{
+margin-bottom: 15px;
+border-left: 5px solid orange;
+padding-left: 10px;
+}
+
+/* danh sách chapter */
+.chapters{
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+/* từng chapter */
+.chapter-item{
+display: flex;
+justify-content: space-between;
+padding: 12px;
+background: #2a2a2a;
+border-radius: 6px;
+text-decoration: none;
+color: white;
+transition: 0.2s;
+}
+
+/* hover */
+.chapter-item:hover{
+background: orange;
+color: black;
+transform: translateX(5px);
+}
+
+/* tên chapter */
+.chapter-name{
+font-size: 15px;
+}
+
+
+
+/* thanh đường dẫn */
+
+.chapter-nav{
+text-align:center;
+padding:15px;
+background:black;
+color:white;
+}
+
+.chapter-nav a{
+color:#ff4d4d;
+text-decoration:none;
+margin:0 5px;
+}
+
+/* nút chương */
+
+
+.content{
+max-width:800px;
+margin:auto;
+padding:30px;
+font-size:18px;
+line-height:1.6;
+}
+
+/* nút chương */
+
+.chapter-buttons{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+}
+
+.chapter-buttons button{
+padding:10px 20px;
+border:none;
+background:#ff6600;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.chapter-buttons button:hover{
+background:#ff4400;
+}
+
+/* popup chương */
+
+.chapter-popup{
+
+display:none;
+
+position:fixed;
+bottom:80px;
+left:50%;
+transform:translateX(-50%);
+
+background:#222;
+
+padding:10px;
+
+border-radius:10px;
+
+box-shadow:0 10px 20px rgba(0,0,0,0.6);
+
+}
+
+/* link chương */
+
+.chapter-popup a{
+
+display:block;
+
+padding:8px 20px;
+
+color:white;
+
+text-decoration:none;
+
+border-bottom:1px solid #444;
+
+}
+
+.chapter-popup a:hover{
+
+background:#ff6600;
+
+}
+/* ===== ẢNH TRUYỆN ===== */
+
+.chapter-content{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.chapter-content img{
+width:700px;   /* giảm bề ngang */
+max-width:100%;
+height:auto;
+display:block;
+}
+/* ===== COMMENT ===== */
+
+.comment-section{
+width:95%;
+max-width:1400px;
+margin:40px auto;
+font-family:Arial;
+background:#000;
+color:#fff;
+padding:25px;
+border-radius:10px;
+}
+
+.comment-section h2{
+color:#fff;
+margin-bottom:20px;
+}
+
+/* khung nhập */
+.comment-input{
+background:#111;
+padding:20px;
+border-radius:10px;
+margin-bottom:25px;
+}
+
+/* ô tên */
+.comment-input input{
+width:250px; /* ô tên ngắn lại */
+padding:10px;
+margin-top:8px;
+margin-bottom:12px;
+background:#111;
+color:#fff;
+border:1px solid #444;
+border-radius:6px;
+font-size:14px;
+box-sizing:border-box;
+display:block;
+}
+
+/* ô bình luận */
+.comment-input textarea{
+width:100%;
+height:130px; /* cao hơn */
+padding:10px;
+margin-bottom:12px;
+background:#111;
+color:#fff;
+border:1px solid #444;
+border-radius:6px;
+font-size:14px;
+box-sizing:border-box;
+resize:none;
+}
+
+/* nút gửi */
+.comment-input button{
+padding:9px 18px;
+background:#ff7a00;
+color:#fff;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.comment-input button:hover{
+background:#ff5500;
+}
+
+/* khung bình luận */
+.comment{
+background:#111;
+padding:14px;
+margin-top:12px;
+border-radius:8px;
+border:1px solid #333;
+}
+
+/* tên người bình luận */
+.comment-name{
+font-weight:bold;
+color:#4da6ff;
+margin-bottom:6px;
+}
+
+/* nội dung */
+.comment-text{
+color:#fff;
+line-height:1.5;
+}
+#followBtn{
+
+margin:10px 0;
+padding:8px 15px;
+
+background:#ffcc00;
+border:none;
+border-radius:6px;
+
+font-weight:bold;
+cursor:pointer;
+
+}
+
+#followBtn:hover{
+
+background:#ffd633;
+
+}
+/* ===== POPUP ĐĂNG NHẬP / ĐĂNG KÝ ===== */
+
+.auth-box{
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+background:#222;
+
+color:#fff;
+
+width:300px;
+
+padding:25px;
+
+border-radius:10px;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.6);
+
+display:none;
+
+text-align:center;
+z-index:9999;
+
+}
+
+/* tiêu đề */
+
+.auth-box h2{
+
+margin-bottom:15px;
+
+font-size:22px;
+
+}
+
+/* input */
+
+.auth-box input{
+
+width:100%;
+
+padding:10px;
+
+margin:8px 0;
+
+border-radius:5px;
+
+border:1px solid #444;
+
+background:#333;
+
+color:white;
+
+font-size:14px;
+
+box-sizing:border-box;
+
+}
+
+/* nút */
+
+.auth-box button{
+
+width:100%;
+
+padding:10px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:5px;
+
+background:#ff4c4c;
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+transition:0.2s;
+
+}
+
+.auth-box button:hover{
+
+background:#ff2a2a;
+
+}
+
+/* nút đóng */
+
+.close-auth{
+
+position:absolute;
+
+top:10px;
+
+right:15px;
+
+font-size:18px;
+
+cursor:pointer;
+
+color:#bbb;
+
+}
+
+.close-auth:hover{
+
+color:white;
+
+}
+.follow-btn{
+background: linear-gradient(135deg,#ff9800,#ff5722);
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:20px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.follow-btn:hover{
+transform:scale(1.08);
+box-shadow:0 5px 12px rgba(0,0,0,0.3);
+background: linear-gradient(135deg,#ff5722,#ff9800);
+}
+
+.follow-btn:active{
+transform:scale(0.95);
+}
+.follow-card{
+position:relative;
+}
+
+.unfollow-btn{
+
+position:absolute;
+
+top:8px;
+
+right:8px;
+
+border:none;
+
+background:red;
+
+color:white;
+
+font-size:14px;
+
+padding:5px 7px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+}
+
+.unfollow-btn:hover{
+
+background:#cc0000;
+
+}
+#historyList{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:20px;
+}
+
+.comic-item img{
+width:100%;
+border-radius:8px;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px 30px;
+background:#111;
+}
+/* mặc định ẩn trên PC */
+
+.menu-toggle{
+    display:none;
+    }
+    
+    .search-icon{
+    display:none;
+    }
+/* ================= MOBILE SAMSUNG ================= */
+
+@media screen and (max-width:768px){
+
+    /* ===== HEADER ===== */
+    .menu-toggle{
+        display:block;
+        font-size:24px;
+        cursor:pointer;
+        }
+        
+        .search-icon{
+        display:block;
+        font-size:20px;
+        cursor:pointer;
+        }
+    header{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 12px;
+    }
+    
+    /* logo */
+    
+    .logo img{
+    height:40px;
+    }
+    
+    /* nút menu */
+    
+    .menu-toggle{
+    display:block;
+    font-size:26px;
+    cursor:pointer;
+    color:white;
+    }
+    
+    /* menu mobile */
+    
+    .menu{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:#1a1a1a;
+    border-top:1px solid #333;
+    z-index:999;
+    }
+    
+    .menu.show{
+    display:flex;
+    }
+    
+    /* link menu */
+    
+    .menu a{
+    padding:12px 18px;
+    border-top:1px solid #333;
+    font-size:14px;
+    }
+    
+    /* dropdown */
+    
+    .dropdown-content{
+    position:static;
+    background:#222;
+    }
+    
+    /* ===== BANNER ===== */
+    
+    .banner img{
+    width:96%;
+    height:auto;
+    max-height:150px;
+    object-fit:cover;
+    border-radius:8px;
+    }
+    
+    /* ===== LIST TRUYỆN ===== */
+    
+    .manga-list{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:20px;
+        justify-items:center;   /* căn giữa card */
+        padding:15px;
+        }
+    
+    /* card truyện */
+    
+    .manga-card{
+    width:100%;
+    max-width:130px;
+    margin:auto;
+    margin:0 auto;  /* căn giữa */
+    }
+    
+    /* ảnh truyện */
+    
+    .manga-card img{
+    width:100%;
+    aspect-ratio:2/3;
+    object-fit:cover;
+    border-radius:8px;
+    }
+    
+    /* tiêu đề */
+    
+    .manga-title{
+    font-size:12px;
+    line-height:1.2;
+    margin-top:5px;
+    }
+    
+    /* chapter */
+    
+    .manga-chapter{
+    font-size:10px;
+    color:#aaa;
+    }
+    
+    }
+    .search{
+        position:relative;
+        }
+        
+        .search-icon{
+        font-size:20px;
+        cursor:pointer;
+        }
+        
+        /* khung tìm kiếm */
+        
+        .search-box{
+        position:absolute;
+        top:35px;
+        right:0;
+        
+        background:#1a1a1a;
+        padding:8px;
+        
+        border-radius:8px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.5);
+        
+        display:none;
+        }
+        
+        /* input */
+        
+        .search-box input{
+        width:180px;
+        padding:8px 10px;
+        
+        border:none;
+        border-radius:6px;
+        }
+        
+        /* khi mở */
+        
+        .search.show .search-box{
+        display:block;
+        }
+    /* ================= MOBILE HEADER ================= */
+
+@media (max-width:768px){
+
+    header{
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:space-between;
+        padding:8px 10px;
+        }
+    
+    /* hàng trên */
+    
+    .top-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    }
+    
+/* logo */
+
+.logo img{
+    height:35px;
+    }
+    
+    /* icon menu */
+    
+    .menu-toggle{
+        font-size:24px;
+        cursor:pointer;
+        margin-left:5px;
+        }
+/* search */
+
+.search{
+    flex:1;
+    margin:0 8px;
+    }
+    
+    /* thanh search */
+    
+    .search input{
+        width:100%;
+        padding:6px;
+        font-size:12px;
+        border-radius:6px;
+        }
+    
+    /* nút đèn */
+    
+    .theme-toggle button{
+        padding:6px;
+        font-size:14px;
+        }
+    
+    /* hàng dưới */
+    
+    .account{
+        width:100%;
+        display:flex;
+        justify-content:center;
+        gap:10px;
+        margin-top:8px;
+        }
+    
+    /* nút đăng nhập */
+    
+    .account a{
+        padding:6px 10px;
+        font-size:12px;
+        }
+        
+    }
+    /* menu mobile */
+
+    .menu{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        background:#1a1a1a;
+        }
+    
+        .menu.show{
+            display:flex;
+            }
+    
+    .menu a{
+    padding:12px;
+    border-top:1px solid #333;
+    }
+    /* PC luôn hiện ô search */
+
+@media (min-width:769px){
+
+    .search-box{
+    display:block;
+    position:static;
+    background:none;
+    box-shadow:none;
+    padding:0;
+    }
+    
+    .search-box input{
+    width:200px;
+    }
+    .menu{
+        display:flex !important;
+        flex-direction:row;
+        gap:20px;
+        }
+    
+    }
