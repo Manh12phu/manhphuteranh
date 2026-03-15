@@ -1,133 +1,82 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<title>Chi tiết truyện</title>
-
-<link rel="stylesheet" href="./css/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dandadan - Library Comic</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
-
 <body>
 
-<!-- ===== HEADER (giữ giống index) ===== -->
-
-<!-- ================= HEADER ================= -->
 <header>
-
-    <!-- Logo -->
-    <div class="logo">
-        <img src="./images/qqq.png" alt="Library Comic Logo">
-    </div>
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-    <!-- Menu bên trái -->
-    <nav class="menu">
-
-        <a href="./index.html">Menu</a>
-        <a href="./theodoi.html">Theo dõi</a>
-        <a href="./lichsu.html">Lịch sử</a>
-
-        <!-- Dropdown thể loại -->
-        <div class="dropdown">
-
-            <a href="#" class="dropbtn">Thể loại</a>
-
-            <div class="dropdown-content">
-
-                <a href="#" data-filter="all">Tất cả</a>
-                <a href="#" data-filter="action">Hành động</a>
-                <a href="#" data-filter="adventure">Phiêu lưu</a>
-                <a href="#" data-filter="isekai">Isekai</a>
-                <a href="#" data-filter="romance">Romance</a>
-                <a href="#" data-filter="comedy">Hài</a>
-
+    <a href="./index.html" class="logo">
+        <span class="logo-text">Library<span class="logo-accent">Comic</span></span>
+    </a>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="mainMenu">
+        <a href="./index.html">Trang chu</a>
+        <a href="./theodoi.html">Theo doi</a>
+        <a href="./lichsu.html">Lich su</a>
+        <div class="dropdown" id="genreDropdown">
+            <a href="#" class="dropbtn" id="dropbtnLink" onclick="toggleDropdown(event)">The loai</a>
+            <div class="dropdown-content" id="dropdownContent">
+                <a href="index.html?genre=all">Tat ca</a>
+                <a href="index.html?genre=action">Hanh dong</a>
+                <a href="index.html?genre=adventure">Phieu luu</a>
+                <a href="index.html?genre=isekai">Isekai</a>
+                <a href="index.html?genre=romance">Romance</a>
+                <a href="index.html?genre=comedy">Hai</a>
             </div>
         </div>
-
+        <div class="menu-auth-mobile" id="mobileAuthArea">
+            <a href="./login.html" class="btn-login-mobile">Dang nhap</a>
+            <a href="./login.html?tab=register" class="btn-register-mobile">Dang ky</a>
+        </div>
     </nav>
-
-    <!-- Thanh tìm kiếm -->
-    <!-- nút kính lúp -->
-    <span class="search-icon" onclick="toggleSearch()">🔍</span>
-
-    <!-- ô tìm kiếm -->
-    <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Tìm truyện...">
-    </div>
-
-    <!-- Nút sáng tối -->
-    <div class="theme-toggle">
-        <button id="lightBtn">💡</button>
-    </div>
-
-    <!-- Đăng nhập -->
+    <div class="search"><input type="text" id="searchInput" placeholder="Tim truyen..."></div>
+    <div class="theme-toggle"><button onclick="toggleTheme()">&#9728;</button></div>
     <div class="account" id="menuAccount">
-        <a href="#" onclick="openRegister()">Đăng ký</a>
-        <a href="#" onclick="openLogin()">Đăng nhập</a>
+        <a href="./login.html?tab=register" class="btn-register">Dang ky</a>
+        <a href="./login.html" class="btn-login">Dang nhap</a>
     </div>
-
 </header>
 
-<!-- ===== NỘI DUNG TRUYỆN ===== -->
+<main style="padding:24px;">
 
-<section class="manga-detail">
+    <!-- Thông tin chi tiết bộ truyện -->
+    <section class="manga-detail">
+        <img src="./images/dandadan.jpg" class="detail-img" alt="Dandadan">
+        <div class="detail-info">
+            <h1 class="detail-title">Dandadan</h1>
+            <p><b>Tac gia:</b> Dang cap nhat</p>
+            <p><b>The loai:</b> <span class="tag">Action</span> <span class="tag">Comedy</span> <span class="tag">Supernatural</span></p>
+            <p><b>Tinh trang:</b> Dang cap nhat</p>
+            <p><b>Mo ta:</b> Cuoc song hang ngay cua cau hoc sinh voi nhung cuoc gap go ky la.</p>
+            <!-- Nút theo dõi - followManga() trong script.js -->
+            <button class="follow-btn"
+                onclick="followManga('Dandadan','./images/dandadan.jpg','./dandadan.html')">
+                Theo doi
+            </button>
+        </div>
+    </section>
 
-<img src="./images/dandadan.jpg " class="detail-img">
+    <!-- Danh sách chương -->
+    <section class="chapter-list">
+        <h2>Danh sach chuong</h2>
+        <div class="chapters">
+            <a href="./chapter3botruyen1.html" class="chapter-item"><span>Chapter 1: Su gap go</span></a>
+            <a href="./chapter3botruyen2.html" class="chapter-item"><span>Chapter 2: Alien dau sumo</span></a>
+        </div>
+    </section>
 
-<div class="detail-info">
-
-<h1 class="detail-title">dandadan</h1>
-
-<p><span>Tác giả:</span> Đang cập nhật</p>
-
-<p><span>Thể loại:</span> 
-<span class="tag">Comedy</span>
-<span class="tag">Drama</span>
-<span class="tag">Fantasy</span>
-<span class="tag">Webtoon</span>
-</p>
-
-<p><span>Tình trạng:</span> Đang cập nhật</p>
-
-<p class="desc">
-cuộc sống hằng ngày của cậu học sinh
-</p>
-
-<button class="follow-btn"
-onclick="followManga('dandadan','./images/dandadan.jpg','./dandadan.html')">
-⭐ Theo dõi
-</button>
-
-</div>
-
-</section>
-<!-- ===== DANH SÁCH CHAPTER ===== -->
-
-<section class="chapter-list">
-
-<h2>Danh sách chương</h2>
-
-<div class="chapters">
-
-<a href="./chapter3botruyen1.html" class="chapter-item">
-<span class="chapter-name">Chapter 1:sự ngặp ngỡ</span>
-
-</a>
-
-<a href="./chapter3botruyen2.html" class="chapter-item">
-<span class="chapter-name">Chapter 2: alien đấu sumo</span>
-
-</a>
-
-</div>
-
-</section>
-<!-- ===== FOOTER ===== -->
+</main>
 
 <footer>
-<p>© 2026 Anime Web</p>
-<script src="./js/script.js"></script>
+    <p>&#169; 2026 LibraryComic</p>
 </footer>
 
+<script src="./js/script.js"></script>
 </body>
 </html>

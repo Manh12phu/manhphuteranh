@@ -1,1225 +1,896 @@
 /* ================= CÀI ĐẶT CHUNG ================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-body{
-    margin:0;
-    font-family: Arial;
-    background:#111;
-    color:white;
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #111;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+a { text-decoration: none; color: white; }
+main { flex: 1; }
 
 /* ================= HEADER ================= */
+header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 58px;
+    background: #1a1a1a;
+    border-bottom: 2px solid #ff4c4c;
+    z-index: 1001;
+    gap: 10px;
+}
 
-header{
-    position:sticky;
-    top:0;
-    
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:nowrap;   /* sửa ở đây */
-    
-    padding:10px 20px;
-    
-    background:#1a1a1a;
-    border-bottom:2px solid #ff4c4c;
-    
-    z-index:1001;
-    }
 /* ================= LOGO ================= */
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 6px;
+}
 
-.logo img{
-    height:70px;
-    cursor:pointer;
-    }
-    
+.logo-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+.logo-accent { color: #ff4c4c; }
+
+/* ================= HAMBURGER ================= */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1100;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* ================= MENU ================= */
-
-.menu{
-    display:flex;
-    align-items:center;
-    gap:20px;
-    }
-
-/* link menu */
-
-.menu a{
-    text-decoration:none;
-    color:white;
-    font-size:16px;
-    padding:8px 14px;
-    border-radius:6px;
-    transition:0.3s;
-    }
-
-/* hiệu ứng hover */
-
-
-.menu a:hover{
-    background:#ff4c4c;
-    }
-
-/* ================= DROPDOWN ================= */
-
-/* ===== MENU ===== */
-
-.menu{
-    display:flex;
-    align-items:center;
-    gap:20px;
-    position:relative;
-z-index:1000;
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
 }
 
-/* menu link */
-
-.menu a{
-
-    display:inline-block;
-    padding:10px 15px;
-
-    color:white;
-    text-decoration:none;
-
-    border-radius:6px;
-
-    transition:0.3s;
+.menu > a {
+    display: inline-block;
+    padding: 7px 13px;
+    color: white;
+    border-radius: 5px;
+    transition: 0.2s;
+    font-size: 14px;
+    white-space: nowrap;
 }
 
-.menu a:hover{
-    background:#ff4c4c;
+.menu > a:hover,
+.menu > a.active-page { background: #ff4c4c; }
+
+.menu-auth-mobile { display: none; }
+
+/* ================= DROPDOWN (CHỈ MỞ KHI CLICK) ================= */
+.dropdown { position: relative; }
+
+.dropbtn {
+    display: inline-block;
+    padding: 7px 13px;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.2s;
+    font-size: 14px;
+    white-space: nowrap;
+    user-select: none;
 }
 
-/* ===== DROPDOWN ===== */
+.dropbtn:hover,
+.dropbtn.open { background: #ff4c4c; }
 
-.dropdown{
-    position:relative;
-    }
-    
-    .dropdown-content{
-    display:none;
-    position:absolute;
-    background:#222;
-    top:38px;
-    min-width:160px;
-    border-radius:6px;
-    overflow:hidden;
-    }
-    
-    .dropdown-content a{
-    display:block;
-    padding:10px;
-    }
-    
-    .dropdown-content a:hover{
-    background:#ff4c4c;
-    }
-    
-    .dropdown:hover .dropdown-content{
-    display:block;
-    }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: #222;
+    min-width: 155px;
+    border-radius: 8px;
+    padding: 5px 0;
+    z-index: 2000;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+.dropdown-content.open { display: block; }
+
+.dropdown-content a {
+    display: block;
+    padding: 10px 16px;
+    color: white;
+    font-size: 13px;
+    transition: 0.15s;
+}
+
+.dropdown-content a:hover { background: #ff4c4c; }
+
 /* ================= SEARCH ================= */
-.search{
-    position:relative;
-    }
-    
-    .search-icon{
-    font-size:20px;
-    cursor:pointer;
-    }
-    
-    /* khung tìm kiếm */
-    
-    .search-box{
-    position:absolute;
-    top:40px;       /* bật xuống dưới */
-    right:0;
-    
-    background:#1a1a1a;
-    padding:8px;
-    
-    border-radius:8px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.5);
-    
-    display:none;
-    }
-    
-    /* input */
-    
-    .search-box input{
-    width:200px;
-    padding:8px 10px;
-    
-    border:none;
-    border-radius:6px;
-    }
-    
-    /* khi mở */
-    
-    .search.show .search-box{
-    display:block;
-    }
-/* ================= ACCOUNT ================= */
+.search { flex: 1; min-width: 0; max-width: 220px; }
 
-.account{
-    display:flex;
-    align-items:center;
-    gap:12px;   /* khoảng cách giữa 2 nút */
-    margin-left:15px;
+.search input {
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1.5px solid #333;
+    background: #111;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
 }
 
-.account a{
-text-decoration:none;
-color:white;
-padding:8px 16px;   /* tăng không gian trong nút */
-border-radius:8px;
-background:#ff4c4c;
-font-size:14px;
-    }
+.search input:focus { border-color: #ff4c4c; }
+
+/* ================= THEME TOGGLE ================= */
+.theme-toggle button {
+    font-size: 15px;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.theme-toggle button:hover { background: #ff4c4c; }
+
+/* ================= ACCOUNT ================= */
+.account {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    align-items: center;
+    margin-left: auto;
+}
+
+.btn-login, .btn-register {
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.btn-login { background: #ff4c4c; color: white; }
+.btn-login:hover { background: #e03030; }
+
+.btn-register {
+    background: transparent;
+    color: #ff4c4c;
+    border: 1.5px solid #ff4c4c;
+}
+.btn-register:hover { background: #ff4c4c; color: white; }
+
+/* User info khi đã đăng nhập */
+.user-greeting {
+    color: #ff4c4c;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-logout {
+    padding: 7px 13px;
+    background: #333;
+    color: #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.btn-logout:hover { background: #555; color: white; }
+
+/* ================= BANNER ================= */
+.banner {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 24px 0;
+}
+
+.banner img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
 
 /* ================= MAIN ================= */
+main { padding: 28px 24px; }
 
-main{
-
-    padding:50px;
-
+.section-title {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: #eee;
+    border-left: 4px solid #ff4c4c;
+    padding-left: 12px;
 }
+
+/* ================= MANGA LIST ================= */
+.manga-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.manga-link { display: block; }
+
+.manga-card {
+    cursor: pointer;
+    transition: 0.25s;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1e1e1e;
+    position: relative;
+}
+
+.manga-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.manga-info { padding: 8px 10px 10px; }
+
+.manga-title {
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #eee;
+}
+
+.manga-chapter {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.manga-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ================= TRANG LỊCH SỬ / THEO DÕI ================= */
+.page-wrap { padding: 28px 24px; flex: 1; }
+
+.page-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.page-top h1 {
+    font-size: 18px;
+    border-left: 4px solid #ff4c4c;
+    padding-left: 12px;
+    color: #eee;
+}
+
+.clear-btn {
+    padding: 7px 16px;
+    background: #2a2a2a;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.clear-btn:hover { background: #ff4c4c; color: white; border-color: #ff4c4c; }
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #444;
+}
+
+.empty-state p { font-size: 15px; margin-bottom: 16px; }
+
+.empty-state a {
+    background: #ff4c4c;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.unfollow-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    background: rgba(0,0,0,0.65);
+    border: none;
+    color: #ff4c4c;
+    font-size: 13px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    z-index: 2;
+    font-family: inherit;
+}
+
+.unfollow-btn:hover { background: #ff4c4c; color: white; }
+
+/* ================= MANGA DETAIL ================= */
+.manga-detail {
+    display: flex;
+    gap: 34px;
+    padding: 28px;
+    max-width: 880px;
+    margin: 0 auto;
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.detail-img {
+    width: 210px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.detail-info { flex: 1; }
+
+.detail-title {
+    color: #ff4c4c;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.detail-info p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.detail-info p b { color: #ffaa44; }
+
+.tag {
+    background: #2a2a2a;
+    color: #ccc;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 3px 3px 3px 0;
+    display: inline-block;
+    border: 1px solid #444;
+}
+
+.follow-btn {
+    margin-top: 14px;
+    background: #ff4c4c;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.follow-btn:hover { background: #e03030; }
+
+/* ================= CHAPTER LIST ================= */
+.chapter-list {
+    max-width: 880px;
+    margin: 20px auto;
+    background: #1b1b1b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.chapter-list h2 {
+    margin-bottom: 14px;
+    border-left: 4px solid #ff4c4c;
+    padding-left: 12px;
+    font-size: 16px;
+}
+
+.chapters { display: flex; flex-direction: column; gap: 8px; }
+
+.chapter-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #2a2a2a;
+    border-radius: 7px;
+    color: white;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.chapter-item:hover {
+    background: #ff4c4c;
+    transform: translateX(4px);
+}
+
+/* ================= CHAPTER READER ================= */
+.chapter-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 80px;
+}
+
+.chapter-content img {
+    width: 700px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chapter-buttons {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.chapter-buttons button {
+    padding: 10px 20px;
+    border: none;
+    background: #ff4c4c;
+    color: white;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.chapter-buttons button:hover { background: #e03030; }
+
+/* ================= COMMENT ================= */
+.comment-section {
+    max-width: 880px;
+    margin: 20px auto;
+    padding: 22px;
+    background: #1a1a1a;
+    border-radius: 12px;
+}
+
+.comment-section h2 {
+    margin-bottom: 16px;
+    border-left: 4px solid #ff4c4c;
+    padding-left: 12px;
+    font-size: 16px;
+}
+
+.comment-input { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+.comment-input input,
+.comment-input textarea {
+    background: #111;
+    color: white;
+    border: 1.5px solid #333;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.comment-input input { width: 220px; }
+.comment-input textarea { width: 100%; height: 100px; resize: none; }
+.comment-input input:focus,
+.comment-input textarea:focus { border-color: #ff4c4c; }
+
+.comment-input button {
+    align-self: flex-start;
+    padding: 9px 20px;
+    background: #ff4c4c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.comment-input button:hover { background: #e03030; }
+
+.comment {
+    background: #222;
+    padding: 12px 16px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #ff4c4c;
+}
+
+.comment-name { font-weight: bold; color: #ff8888; margin-bottom: 5px; font-size: 13px; }
+.comment-text { color: #ddd; line-height: 1.5; font-size: 14px; }
 
 /* ================= FOOTER ================= */
-
-footer{
-
-    background:#1a1a1a;
-
-    text-align:center;
-
-    padding:20px;
-
-    margin-top:300px;
-
-}
-/* ===== NÚT BÓNG ĐÈN ===== */
-
-.theme-toggle button{
-    font-size:18px;
-    background:#333;
-    color:white;
-    border:none;
-    padding:8px 12px;
-    border-radius:6px;
-    cursor:pointer;
-    transition:0.3s;
-    }
-    
-    .theme-toggle button:hover{
-    background:#ff4c4c;
-    }
-
-/* ===== LIGHT MODE ===== */
-
-.light-mode{
-background:#f4f4f4;
-color:#222;
+footer {
+    background: #1a1a1a;
+    text-align: center;
+    padding: 16px;
+    color: #555;
+    font-size: 13px;
+    border-top: 1px solid #222;
+    margin-top: auto;
 }
 
-/* ===== THANH MENU ===== */
+/* ================= LIGHT MODE ================= */
+.light-mode { background: #f2f2f2; color: #111; }
+.light-mode header { background: #fff; border-bottom: 2px solid #ff4c4c; }
+.light-mode .menu > a { color: #333; }
+.light-mode .menu > a:hover,
+.light-mode .menu > a.active-page { background: #ff4c4c; color: white; }
+.light-mode .dropbtn { color: #333; }
+.light-mode .dropdown-content { background: #fff; border: 1px solid #ddd; }
+.light-mode .dropdown-content a { color: #333; }
+.light-mode .dropdown-content a:hover { background: #ff4c4c; color: white; }
+.light-mode .manga-card { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.light-mode .manga-title { color: #222; }
+.light-mode .theme-toggle button { background: #eee; color: #333; }
+.light-mode .search input { background: #eee; color: #333; border-color: #ccc; }
+.light-mode footer { background: #fff; border-top: 1px solid #ddd; color: #888; }
+.light-mode .chapter-list,
+.light-mode .manga-detail,
+.light-mode .comment-section { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.light-mode .chapter-item { background: #f5f5f5; color: #333; }
+.light-mode .comment { background: #f5f5f5; }
+.light-mode .comment-input input,
+.light-mode .comment-input textarea { background: #f5f5f5; color: #333; border-color: #ccc; }
+.light-mode .clear-btn { background: #eee; color: #555; border-color: #ccc; }
+.light-mode .tag { background: #eee; color: #555; border-color: #ccc; }
 
-.light-mode header{
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
 
-background:orange;
-border-bottom:3px solid gold;
+    header { padding: 0 14px; position: relative; flex-wrap: wrap; height: auto; min-height: 56px; }
 
-}
-
-/* menu chữ */
-
-.light-mode .menu a{
-
-color:black;
-border:1px solid gold;
-
-}
-
-/* nút đăng nhập đăng ký */
-
-.light-mode .account a{
-
-background:orange;
-color:black;
-border:1px solid gold;
-
-}
-
-/* ===== HOVER ===== */
-
-.light-mode .menu a:hover,
-.light-mode .account a:hover{
-
-background:black;
-color:white;
-
-}
-
-/* ===== DROPDOWN ===== */
-
-.light-mode .dropdown-content{
-
-background:rgb(255, 106, 0);
-border:1px solid gold;
-
-}
-
-.light-mode .dropdown-content a{
-
-color:black;
-
-}
-
-.light-mode .dropdown-content a:hover{
-
-background:black;
-color:white;
-
-}
-/* ===== BANNER QUẢNG CÁO ===== */
-
-.banner{
-width:100%;
-display:flex;
-justify-content:center;
-margin-top:20px;
-
-position:relative;
-z-index:1;
-}
-
-/* hình banner */
-
-.banner img{
-
-width:90%;
-
-max-height:300px;
-
-object-fit:cover;
-
-border-radius:20px;
-
-box-shadow:0 8px 20px rgba(0,0,0,0.4);
-
-transition:0.3s;
-
-}
-
-/* hover */
-
-.banner img:hover{
-
-transform:scale(1.02);
-
-}
-/* danh sách truyện */
-
-.manga-list{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
-    gap:25px;
-    justify-items:center;
-    padding:20px;
-    }
-/* CARD TRUYỆN */
-
-.manga-card{
-    width:100%;
-    max-width:150px;
-    transition:0.3s;
-    cursor:pointer;
+    .hamburger { display: flex; margin-left: auto; }
+    .account { display: none; }
+    .search {
+        order: 10;
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+        padding: 8px 0 10px;
     }
 
-/* ảnh */
-
-.manga-card img{
-    width:100%;
-    aspect-ratio:2/3;
-    object-fit:cover;
-    border-radius:10px;
+    .menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1a1a1a;
+        border-top: 2px solid #ff4c4c;
+        z-index: 1050;
+        padding: 6px 0;
     }
 
-
-/* tên truyện */
-
-.manga-title{
-
-font-size:14px;
-
-margin-top:8px;
-
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-
-}
-
-/* chương */
-
-.manga-chapter{
-
-font-size:12px;
-
-color:gray;
-
-}
-
-/* ===== HIỆU ỨNG HOVER ===== */
-
-.manga-card:hover{
-
-transform:scale(1.08);
-
-box-shadow:0 12px 25px rgba(0,0,0,0.5);
-
-}
-/* ===== KHU CHI TIẾT TRUYỆN ===== */
-
-.manga-detail{
-
-display:flex;
-
-gap:40px;
-
-padding:40px;
-
-max-width:1000px;
-
-margin:auto;
-
-background:#1e1e1e;
-
-border-radius:15px;
-
-box-shadow:0 10px 30px rgba(0,0,0,0.5);
-
-}
-
-/* ảnh */
-
-.detail-img{
-
-width:260px;
-
-border-radius:12px;
-
-}
-
-/* thông tin */
-
-.detail-info{
-
-color:white;
-
-}
-
-/* tiêu đề */
-
-.detail-title{
-
-color:orange;
-
-margin-bottom:15px;
-
-}
-
-/* label */
-
-.detail-info span{
-
-font-weight:bold;
-
-color:gold;
-
-}
-
-/* tag thể loại */
-
-.tag{
-
-background:#333;
-
-color:white;
-
-padding:4px 8px;
-
-border-radius:6px;
-
-font-size:12px;
-
-margin-right:5px;
-
-display:inline-block;
-
-margin-top:5px;
-
-}
-
-/* mô tả */
-
-.desc{
-
-margin-top:15px;
-
-color:#ccc;
-
-line-height:1.6;
-
-}
-a {
-    text-decoration: none; /* bỏ gạch chân */
-    color: rgb(255, 255, 255); /* đổi màu chữ */
-}
-/* ===== KHUNG CHAPTER ===== */
-
-.chapter-list{
-width: 80%;
-margin: 40px auto;
-background: #1b1b1b;
-padding: 20px;
-border-radius: 10px;
-color: white;
-}
-
-.chapter-list h2{
-margin-bottom: 15px;
-border-left: 5px solid orange;
-padding-left: 10px;
-}
-
-/* danh sách chapter */
-.chapters{
-display: flex;
-flex-direction: column;
-gap: 10px;
-}
-
-/* từng chapter */
-.chapter-item{
-display: flex;
-justify-content: space-between;
-padding: 12px;
-background: #2a2a2a;
-border-radius: 6px;
-text-decoration: none;
-color: white;
-transition: 0.2s;
-}
-
-/* hover */
-.chapter-item:hover{
-background: orange;
-color: black;
-transform: translateX(5px);
-}
-
-/* tên chapter */
-.chapter-name{
-font-size: 15px;
-}
-
-
-
-/* thanh đường dẫn */
-
-.chapter-nav{
-text-align:center;
-padding:15px;
-background:black;
-color:white;
-}
-
-.chapter-nav a{
-color:#ff4d4d;
-text-decoration:none;
-margin:0 5px;
-}
-
-/* nút chương */
-
-
-.content{
-max-width:800px;
-margin:auto;
-padding:30px;
-font-size:18px;
-line-height:1.6;
-}
-
-/* nút chương */
-
-.chapter-buttons{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-display:flex;
-gap:10px;
-}
-
-.chapter-buttons button{
-padding:10px 20px;
-border:none;
-background:#ff6600;
-color:white;
-font-size:16px;
-border-radius:6px;
-cursor:pointer;
-}
-
-.chapter-buttons button:hover{
-background:#ff4400;
-}
-
-/* popup chương */
-
-.chapter-popup{
-
-display:none;
-
-position:fixed;
-bottom:80px;
-left:50%;
-transform:translateX(-50%);
-
-background:#222;
-
-padding:10px;
-
-border-radius:10px;
-
-box-shadow:0 10px 20px rgba(0,0,0,0.6);
-
-}
-
-/* link chương */
-
-.chapter-popup a{
-
-display:block;
-
-padding:8px 20px;
-
-color:white;
-
-text-decoration:none;
-
-border-bottom:1px solid #444;
-
-}
-
-.chapter-popup a:hover{
-
-background:#ff6600;
-
-}
-/* ===== ẢNH TRUYỆN ===== */
-
-.chapter-content{
-display:flex;
-flex-direction:column;
-align-items:center;
-}
-
-.chapter-content img{
-width:700px;   /* giảm bề ngang */
-max-width:100%;
-height:auto;
-display:block;
-}
-/* ===== COMMENT ===== */
-
-.comment-section{
-width:95%;
-max-width:1400px;
-margin:40px auto;
-font-family:Arial;
-background:#000;
-color:#fff;
-padding:25px;
-border-radius:10px;
-}
-
-.comment-section h2{
-color:#fff;
-margin-bottom:20px;
-}
-
-/* khung nhập */
-.comment-input{
-background:#111;
-padding:20px;
-border-radius:10px;
-margin-bottom:25px;
-}
-
-/* ô tên */
-.comment-input input{
-width:250px; /* ô tên ngắn lại */
-padding:10px;
-margin-top:8px;
-margin-bottom:12px;
-background:#111;
-color:#fff;
-border:1px solid #444;
-border-radius:6px;
-font-size:14px;
-box-sizing:border-box;
-display:block;
-}
-
-/* ô bình luận */
-.comment-input textarea{
-width:100%;
-height:130px; /* cao hơn */
-padding:10px;
-margin-bottom:12px;
-background:#111;
-color:#fff;
-border:1px solid #444;
-border-radius:6px;
-font-size:14px;
-box-sizing:border-box;
-resize:none;
-}
-
-/* nút gửi */
-.comment-input button{
-padding:9px 18px;
-background:#ff7a00;
-color:#fff;
-border:none;
-border-radius:6px;
-cursor:pointer;
-}
-
-.comment-input button:hover{
-background:#ff5500;
-}
-
-/* khung bình luận */
-.comment{
-background:#111;
-padding:14px;
-margin-top:12px;
-border-radius:8px;
-border:1px solid #333;
-}
-
-/* tên người bình luận */
-.comment-name{
-font-weight:bold;
-color:#4da6ff;
-margin-bottom:6px;
-}
-
-/* nội dung */
-.comment-text{
-color:#fff;
-line-height:1.5;
-}
-#followBtn{
-
-margin:10px 0;
-padding:8px 15px;
-
-background:#ffcc00;
-border:none;
-border-radius:6px;
-
-font-weight:bold;
-cursor:pointer;
-
-}
-
-#followBtn:hover{
-
-background:#ffd633;
-
-}
-/* ===== POPUP ĐĂNG NHẬP / ĐĂNG KÝ ===== */
-
-.auth-box{
-
-position:fixed;
-
-top:50%;
-left:50%;
-
-transform:translate(-50%,-50%);
-
-background:#222;
-
-color:#fff;
-
-width:300px;
-
-padding:25px;
-
-border-radius:10px;
-
-box-shadow:0 5px 20px rgba(0,0,0,0.6);
-
-display:none;
-
-text-align:center;
-z-index:9999;
-
-}
-
-/* tiêu đề */
-
-.auth-box h2{
-
-margin-bottom:15px;
-
-font-size:22px;
-
-}
-
-/* input */
-
-.auth-box input{
-
-width:100%;
-
-padding:10px;
-
-margin:8px 0;
-
-border-radius:5px;
-
-border:1px solid #444;
-
-background:#333;
-
-color:white;
-
-font-size:14px;
-
-box-sizing:border-box;
-
-}
-
-/* nút */
-
-.auth-box button{
-
-width:100%;
-
-padding:10px;
-
-margin-top:10px;
-
-border:none;
-
-border-radius:5px;
-
-background:#ff4c4c;
-
-color:white;
-
-font-size:15px;
-
-cursor:pointer;
-
-transition:0.2s;
-
-}
-
-.auth-box button:hover{
-
-background:#ff2a2a;
-
-}
-
-/* nút đóng */
-
-.close-auth{
-
-position:absolute;
-
-top:10px;
-
-right:15px;
-
-font-size:18px;
-
-cursor:pointer;
-
-color:#bbb;
-
-}
-
-.close-auth:hover{
-
-color:white;
-
-}
-.follow-btn{
-background: linear-gradient(135deg,#ff9800,#ff5722);
-color:white;
-border:none;
-padding:8px 14px;
-border-radius:20px;
-font-size:14px;
-font-weight:bold;
-cursor:pointer;
-transition:0.3s;
-box-shadow:0 3px 8px rgba(0,0,0,0.2);
-}
-
-.follow-btn:hover{
-transform:scale(1.08);
-box-shadow:0 5px 12px rgba(0,0,0,0.3);
-background: linear-gradient(135deg,#ff5722,#ff9800);
-}
-
-.follow-btn:active{
-transform:scale(0.95);
-}
-.follow-card{
-position:relative;
-}
-
-.unfollow-btn{
-
-position:absolute;
-
-top:8px;
-
-right:8px;
-
-border:none;
-
-background:red;
-
-color:white;
-
-font-size:14px;
-
-padding:5px 7px;
-
-border-radius:50%;
-
-cursor:pointer;
-
-}
-
-.unfollow-btn:hover{
-
-background:#cc0000;
-
-}
-#historyList{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:20px;
-}
-
-.comic-item img{
-width:100%;
-border-radius:8px;
-}
-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:10px 30px;
-background:#111;
-}
-/* mặc định ẩn trên PC */
-
-.menu-toggle{
-    display:none;
+    .menu.open { display: flex; }
+
+    .menu > a {
+        padding: 13px 20px;
+        border-radius: 0;
+        border-bottom: 1px solid #252525;
+        font-size: 15px;
     }
-    
-    .search-icon{
-    display:none;
-    }
-/* ================= MOBILE SAMSUNG ================= */
 
-@media screen and (max-width:768px){
+    .dropdown { width: 100%; }
 
-    /* ===== HEADER ===== */
-    .menu-toggle{
-        display:block;
-        font-size:24px;
-        cursor:pointer;
-        }
-        
-        .search-icon{
-        display:block;
-        font-size:20px;
-        cursor:pointer;
-        }
-    header{
-    display:flex;
-    flex-direction:row;
-    align-items:center;
-    justify-content:space-between;
-    padding:10px 12px;
+    .dropbtn {
+        display: block;
+        padding: 13px 20px;
+        border-radius: 0;
+        border-bottom: 1px solid #252525;
+        font-size: 15px;
     }
-    
-    /* logo */
-    
-    .logo img{
-    height:40px;
-    }
-    
-    /* nút menu */
-    
-    .menu-toggle{
-    display:block;
-    font-size:26px;
-    cursor:pointer;
-    color:white;
-    }
-    
-    /* menu mobile */
-    
-    .menu{
-    display:none;
-    flex-direction:column;
-    position:absolute;
-    top:60px;
-    left:0;
-    width:100%;
-    background:#1a1a1a;
-    border-top:1px solid #333;
-    z-index:999;
-    }
-    
-    .menu.show{
-    display:flex;
-    }
-    
-    /* link menu */
-    
-    .menu a{
-    padding:12px 18px;
-    border-top:1px solid #333;
-    font-size:14px;
-    }
-    
-    /* dropdown */
-    
-    .dropdown-content{
-    position:static;
-    background:#222;
-    }
-    
-    /* ===== BANNER ===== */
-    
-    .banner img{
-    width:96%;
-    height:auto;
-    max-height:150px;
-    object-fit:cover;
-    border-radius:8px;
-    }
-    
-    /* ===== LIST TRUYỆN ===== */
-    
-    .manga-list{
-        display:grid;
-        grid-template-columns:repeat(2,1fr);
-        gap:20px;
-        justify-items:center;   /* căn giữa card */
-        padding:15px;
-        }
-    
-    /* card truyện */
-    
-    .manga-card{
-    width:100%;
-    max-width:130px;
-    margin:auto;
-    margin:0 auto;  /* căn giữa */
-    }
-    
-    /* ảnh truyện */
-    
-    .manga-card img{
-    width:100%;
-    aspect-ratio:2/3;
-    object-fit:cover;
-    border-radius:8px;
-    }
-    
-    /* tiêu đề */
-    
-    .manga-title{
-    font-size:12px;
-    line-height:1.2;
-    margin-top:5px;
-    }
-    
-    /* chapter */
-    
-    .manga-chapter{
-    font-size:10px;
-    color:#aaa;
-    }
-    
-    }
-    .search{
-        position:relative;
-        }
-        
-        .search-icon{
-        font-size:20px;
-        cursor:pointer;
-        }
-        
-        /* khung tìm kiếm */
-        
-        .search-box{
-        position:absolute;
-        top:35px;
-        right:0;
-        
-        background:#1a1a1a;
-        padding:8px;
-        
-        border-radius:8px;
-        box-shadow:0 5px 15px rgba(0,0,0,0.5);
-        
-        display:none;
-        }
-        
-        /* input */
-        
-        .search-box input{
-        width:180px;
-        padding:8px 10px;
-        
-        border:none;
-        border-radius:6px;
-        }
-        
-        /* khi mở */
-        
-        .search.show .search-box{
-        display:block;
-        }
-    /* ================= MOBILE HEADER ================= */
 
-@media (max-width:768px){
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        background: #222;
+        width: 100%;
+        padding: 0;
+    }
 
-    header{
-        display:flex;
-        flex-wrap:wrap;
-        align-items:center;
-        justify-content:space-between;
-        padding:8px 10px;
-        }
-    
-    /* hàng trên */
-    
-    .top-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
+    .dropdown-content a {
+        padding: 11px 35px;
+        font-size: 14px;
+        border-bottom: 1px solid #2a2a2a;
     }
-    
-/* logo */
 
-.logo img{
-    height:35px;
+    .menu-auth-mobile {
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px;
+        border-top: 1px solid #2a2a2a;
     }
-    
-    /* icon menu */
-    
-    .menu-toggle{
-        font-size:24px;
-        cursor:pointer;
-        margin-left:5px;
-        }
-/* search */
 
-.search{
-    flex:1;
-    margin:0 8px;
+    .btn-login-mobile, .btn-register-mobile {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        border-radius: 7px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.2s;
     }
-    
-    /* thanh search */
-    
-    .search input{
-        width:100%;
-        padding:6px;
-        font-size:12px;
-        border-radius:6px;
-        }
-    
-    /* nút đèn */
-    
-    .theme-toggle button{
-        padding:6px;
-        font-size:14px;
-        }
-    
-    /* hàng dưới */
-    
-    .account{
-        width:100%;
-        display:flex;
-        justify-content:center;
-        gap:10px;
-        margin-top:8px;
-        }
-    
-    /* nút đăng nhập */
-    
-    .account a{
-        padding:6px 10px;
-        font-size:12px;
-        }
-        
-    }
-    /* menu mobile */
 
-    .menu{
-        display:none;
-        flex-direction:column;
-        width:100%;
-        background:#1a1a1a;
-        }
-    
-        .menu.show{
-            display:flex;
-            }
-    
-    .menu a{
-    padding:12px;
-    border-top:1px solid #333;
-    }
-    /* PC luôn hiện ô search */
+    .btn-login-mobile { background: #ff4c4c; color: white; }
+    .btn-register-mobile { background: transparent; color: #ff4c4c; border: 1.5px solid #ff4c4c; }
 
-@media (min-width:769px){
+    .banner { padding: 12px 14px 0; }
+    .banner img { border-radius: 8px; max-height: 160px; }
 
-    .search-box{
-    display:block;
-    position:static;
-    background:none;
-    box-shadow:none;
-    padding:0;
-    }
-    
-    .search-box input{
-    width:200px;
-    }
-    .menu{
-        display:flex !important;
-        flex-direction:row;
-        gap:20px;
-        }
-    
-    }
+    main { padding: 16px 14px; }
+    .page-wrap { padding: 16px 14px; }
+    .section-title { font-size: 15px; }
+
+    .manga-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .manga-card img { height: 170px; }
+
+    .manga-detail { flex-direction: column; align-items: center; padding: 18px 14px; gap: 18px; }
+    .detail-img { width: 150px; }
+    .detail-title { font-size: 18px; }
+
+    .chapter-list { margin: 14px; padding: 16px; }
+    .comment-section { margin: 14px; padding: 16px; }
+
+    .chapter-buttons { bottom: 12px; }
+    .chapter-buttons button { padding: 9px 16px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+    .manga-list { gap: 8px; }
+    .manga-card img { height: 148px; }
+}
+
+/* ===== ALIAS / MISSING CLASSES ===== */
+/* .header = header tag */
+.header { /* alias - dung tag header */ }
+
+/* .auth-page - trang dang nhap */
+.auth-page {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* .reader-controls */
+.reader-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #161616;
+    border-bottom: 1px solid #1e1e1e;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 58px;
+    z-index: 100;
+}
+
+.reader-title {
+    font-size: 14px;
+    color: #ccc;
+    font-weight: bold;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reader-title span { color: #ff4c4c; }
+
+.reader-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.nav-btn {
+    padding: 7px 16px;
+    background: #2a2a2a;
+    color: #ccc;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-btn:hover:not([disabled]) { background: #ff4c4c; color: white; border-color: #ff4c4c; }
+.nav-btn[disabled] { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+.reader-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 20px;
+    background: #161616;
+    border-top: 1px solid #222;
+}
+
+.reader-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0d0d0d;
+}
+
+.reader-images img {
+    width: 720px;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* .breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #161616;
+    border-bottom: 1px solid #222;
+    font-size: 13px;
+    color: #666;
+    flex-wrap: wrap;
+}
+
+.breadcrumb a { color: #999; transition: color 0.2s; }
+.breadcrumb a:hover { color: #ff4c4c; }
+.breadcrumb .sep { color: #444; }
+.breadcrumb .current { color: #ff4c4c; font-weight: bold; }
+
+/* Chapter select popup */
+.chapter-select-wrap { position: relative; }
+
+.chapter-select-btn {
+    padding: 7px 14px;
+    background: #222;
+    color: #ccc;
+    border: 1px solid #333;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.chapter-select-btn:hover { background: #333; color: white; }
+
+.chapter-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    min-width: 180px;
+    z-index: 500;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.chapter-dropdown.open { display: block; }
+
+.chapter-dropdown a {
+    display: block;
+    padding: 11px 16px;
+    color: #ccc;
+    font-size: 13px;
+    transition: 0.15s;
+    border-bottom: 1px solid #252525;
+}
+
+.chapter-dropdown a:last-child { border-bottom: none; }
+.chapter-dropdown a:hover { background: #ff4c4c; color: white; }
+.chapter-dropdown a.active { color: #ff4c4c; font-weight: bold; }
+
+/* Light mode reader */
+.light-mode .breadcrumb { background: #f5f5f5; border-bottom: 1px solid #ddd; color: #999; }
+.light-mode .breadcrumb a { color: #666; }
+.light-mode .reader-controls { background: #f5f5f5; border-bottom: 1px solid #ddd; }
+.light-mode .reader-images { background: #e8e8e8; }
+.light-mode .reader-bottom { background: #f5f5f5; border-top: 1px solid #ddd; }
+.light-mode .nav-btn { background: #eee; color: #333; border-color: #ccc; }
+.light-mode .chapter-select-btn { background: #eee; color: #333; border-color: #ccc; }
+.light-mode .chapter-dropdown { background: #fff; border-color: #ddd; }
+.light-mode .chapter-dropdown a { color: #333; border-color: #eee; }
+
+/* Reader responsive */
+@media (max-width: 768px) {
+    .reader-controls { top: 56px; padding: 8px 12px; }
+    .reader-title { font-size: 12px; }
+    .nav-btn { padding: 7px 10px; font-size: 12px; }
+    .chapter-dropdown { left: auto; right: 0; transform: none; }
+    .breadcrumb { padding: 10px 14px; font-size: 12px; }
+    .reader-bottom { gap: 6px; padding: 16px 12px; }
+    .reader-bottom .nav-btn { padding: 9px 12px; font-size: 12px; }
+}

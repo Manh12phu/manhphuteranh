@@ -1,91 +1,89 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-<meta charset="UTF-8">
-<title>Lịch sử đọc</title>
-<link rel="stylesheet" href="./css/style.css">
-<!-- ================= HEADER ================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lich su doc - Library Comic</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
 <header>
+    <a href="./index.html" class="logo">
+        <span class="logo-text">Library<span class="logo-accent">Comic</span></span>
+    </a>
 
-    <!-- Logo -->
-    <div class="logo">
-        <img src="./images/qqq.png" alt="Library Comic Logo">
-    </div>
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-    <!-- Menu bên trái -->
-    <nav class="menu">
+    <!-- Nút hamburger hiện trên mobile -->
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </button>
 
-        <a href="./index.html">Menu</a>
-        <a href="./theodoi.html">Theo dõi</a>
-        <a href="./lichsu.html">Lịch sử</a>
+    <!-- Menu điều hướng chính -->
+    <nav class="menu" id="mainMenu">
+        <a href="./index.html">Trang chu</a>
+        <a href="./theodoi.html">Theo doi</a>
+        <a href="./lichsu.html" class="active-page">Lich su</a>
 
-        <!-- Dropdown thể loại -->
-        <div class="dropdown">
-
-            <a href="#" class="dropbtn">Thể loại</a>
-
-            <div class="dropdown-content">
-
-                <a href="#" data-filter="all">Tất cả</a>
-                <a href="#" data-filter="action">Hành động</a>
-                <a href="#" data-filter="adventure">Phiêu lưu</a>
-                <a href="#" data-filter="isekai">Isekai</a>
-                <a href="#" data-filter="romance">Romance</a>
-                <a href="#" data-filter="comedy">Hài</a>
-
+        <!-- Dropdown thể loại - chỉ mở khi click -->
+        <div class="dropdown" id="genreDropdown">
+            <a href="#" class="dropbtn" id="dropbtnLink" onclick="toggleDropdown(event)">The loai</a>
+            <div class="dropdown-content" id="dropdownContent">
+                <a href="index.html?genre=all">Tat ca</a>
+                <a href="index.html?genre=action">Hanh dong</a>
+                <a href="index.html?genre=adventure">Phieu luu</a>
+                <a href="index.html?genre=isekai">Isekai</a>
+                <a href="index.html?genre=romance">Romance</a>
+                <a href="index.html?genre=comedy">Hai</a>
             </div>
         </div>
 
+        <!-- Nút đăng nhập/đăng ký trong menu mobile -->
+        <div class="menu-auth-mobile" id="mobileAuthArea">
+            <a href="./login.html" class="btn-login-mobile">Dang nhap</a>
+            <a href="./login.html?tab=register" class="btn-register-mobile">Dang ky</a>
+        </div>
     </nav>
 
     <!-- Thanh tìm kiếm -->
-    <!-- nút kính lúp -->
-    <span class="search-icon" onclick="toggleSearch()">🔍</span>
-
-    <!-- ô tìm kiếm -->
-    <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Tìm truyện...">
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Tim truyen...">
     </div>
 
-    <!-- Nút sáng tối -->
+    <!-- Nút chuyển sáng/tối -->
     <div class="theme-toggle">
-        <button id="lightBtn">💡</button>
+        <button onclick="toggleTheme()">&#9728;</button>
     </div>
 
-    <!-- Đăng nhập -->
+    <!-- Nút đăng nhập/đăng ký (desktop) -->
     <div class="account" id="menuAccount">
-        <a href="#" onclick="openRegister()">Đăng ký</a>
-        <a href="#" onclick="openLogin()">Đăng nhập</a>
+        <a href="./login.html?tab=register" class="btn-register">Dang ky</a>
+        <a href="./login.html" class="btn-login">Dang nhap</a>
+    </div>
+</header>
+
+<!-- Nội dung trang lịch sử - được render bởi lichsu.js -->
+<div class="page-wrap">
+    <div class="page-top">
+        <h1>Lich su doc</h1>
+        <button class="clear-btn" onclick="clearHistory()">Xoa lich su</button>
     </div>
 
-</header>
-<body>
+    <!-- Grid hiển thị truyện đã đọc -->
+    <div class="manga-list" id="historyList"></div>
 
-<h1>Lịch sử đọc truyện</h1>
-
-<div class="manga-list" id="historyList"></div>
-
-<script>
-
-let history = JSON.parse(localStorage.getItem("comicHistory")) || [];
-
-let container = document.getElementById("historyList");
-
-history.forEach(comic => {
-
-container.innerHTML += `
-<a href="${comic.link}" class="manga-link">
-<div class="manga-card">
-<img src="${comic.img}">
-<div class="manga-title">${comic.title}</div>
+    <!-- Hiện khi chưa đọc truyện nào -->
+    <div id="emptyHistory" class="empty-state" style="display:none;">
+        <p>Ban chua doc truyen nao.</p>
+        <a href="./index.html">Kham pha truyen ngay</a>
+    </div>
 </div>
-</a>
-`;
 
-});
+<footer>
+    <p>&#169; 2026 LibraryComic</p>
+</footer>
 
-</script>
-
+<script src="./js/script.js"></script>
+<!-- lichsu.js: load và render lịch sử đọc -->
+<script src="./js/lichsu.js"></script>
 </body>
 </html>

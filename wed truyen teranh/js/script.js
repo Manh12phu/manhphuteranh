@@ -1,478 +1,343 @@
-// =================
-// JavaScript demo
-// =================
+/**
+ * ============================================================
+ * script.js — JavaScript chính của toàn bộ web LibraryComic
+ * Dùng cho: index.html, lichsu.html, theodoi.html,
+ *           tất cả trang chi tiết truyện và trang đọc chapter
+ * ============================================================
+ */
 
-// Thông báo khi tìm kiếm
 
-const search = document.querySelector(".search input");
+/* ============================================================
+   HAMBURGER MENU — thanh menu mobile
+   Hiện/ẩn nav khi nhấn nút ☰ trên điện thoại
+============================================================ */
+function toggleMenu() {
+    const menu = document.getElementById("mainMenu");
+    const btn  = document.getElementById("hamburgerBtn");
+    if (!menu) return;
+    menu.classList.toggle("open");
+    if (btn) btn.classList.toggle("active");
+}
 
-search.addEventListener("keypress", function(e){
-
-    if(e.key === "Enter"){
-
-        alert("Bạn tìm: " + search.value);
-
+/* Đóng hamburger menu khi người dùng click ra ngoài */
+document.addEventListener("click", function(e) {
+    const menu = document.getElementById("mainMenu");
+    const btn  = document.getElementById("hamburgerBtn");
+    if (!menu) return;
+    if (!menu.contains(e.target) && btn && !btn.contains(e.target)) {
+        menu.classList.remove("open");
+        if (btn) btn.classList.remove("active");
     }
-
-});
-/* ============================= */
-/* ===== cm truyện ===== */
-/* ============================= */
-function addComment(){
-let name=document.getElementById("nameInput").value;
-let text=document.getElementById("commentInput").value;
-
-if(name==""||text=="") return;
-
-let comment=document.createElement("div");
-comment.className="comment";
-
-comment.innerHTML=`
-<div class="comment-name">${name}</div>
-<div class="comment-text">${text}</div>
-`;
-
-document.getElementById("commentList").prepend(comment);
-
-document.getElementById("commentInput").value="";
-};
-// popup chương
-let listBtn = document.getElementById("listBtn");
-let chapterList = document.getElementById("chapterList");
-
-if(listBtn && chapterList){
-
-listBtn.onclick = function(){
-
-if(chapterList.style.display === "block"){
-
-chapterList.style.display = "none";
-
-}else{
-
-chapterList.style.display = "block";
-
-}
-
-};
-
-}
-
-// ============================
-// LẤY FILE HIỆN TẠI
-// ============================
-
-let path = window.location.pathname.split("/").pop();
-
-// ví dụ: chapter2botruyen2.html
-let match = path.match(/(chapter\d+botruyen)(\d+)\.html/);
-
-let baseName = "";
-let currentChapter = 1;
-
-if(match){
-baseName = match[1];
-currentChapter = parseInt(match[2]);
-}
-
-
-// ============================
-// SỐ CHƯƠNG TỪNG TRUYỆN
-// ============================
-
-let totalChapters = 0;
-
-switch(baseName){
-
-case "chapter1botruyen":
-totalChapters = 2;   // Sắp Xuất Ngũ
-break;
-
-case "chapter2botruyen":
-totalChapters = 2;   // Friendzone
-break;
-
-case "chapter3botruyen":
-totalChapters = 2;   // Dandadan
-break;
-
-case "chapter4botruyen":
-totalChapters = 2;   // Bậc Thầy Thiết Kế Điền Trang
-break;
-
-case "chapter5botruyen":
-totalChapters = 2;   // Vùng Đất Sương Mù
-break;
-}
-
-
-// ============================
-// NÚT CHƯƠNG TRƯỚC
-// ============================
-
-let prevBtn = document.getElementById("prevBtn");
-
-if(prevBtn){
-prevBtn.onclick = function(){
-
-if(currentChapter > 1){
-
-window.location.href = baseName + (currentChapter - 1) + ".html";
-
-}
-
-};
-}
-
-
-// ============================
-// NÚT CHƯƠNG SAU
-// ============================
-
-let nextBtn = document.getElementById("nextBtn");
-
-if(nextBtn){
-nextBtn.onclick = function(){
-
-if(currentChapter < totalChapters){
-
-window.location.href = baseName + (currentChapter + 1) + ".html";
-
-}
-
-};
-}
-
-
-// ============================
-// CHUYỂN CHƯƠNG BẰNG PHÍM
-// ============================
-
-document.addEventListener("keydown", function(e){
-
-if(e.key === "ArrowLeft"){
-
-if(currentChapter > 1){
-
-window.location.href = baseName + (currentChapter - 1) + ".html";
-
-}
-
-}
-
-if(e.key === "ArrowRight"){
-
-if(currentChapter < totalChapters){
-
-window.location.href = baseName + (currentChapter + 1) + ".html";
-
-}
-
-}
-
 });
 
-// ===== LỌC THỂ LOẠI =====
 
-const filterButtons = document.querySelectorAll(".dropdown-content a");
-const mangas = document.querySelectorAll(".manga-link");
-
-filterButtons.forEach(btn => {
-
-btn.addEventListener("click", function(e){
-
-let genre = this.dataset.filter;
-
-// nếu không phải trang index → chuyển về index
-if(!window.location.pathname.includes("index.html")){
-    window.location.href = "index.html?genre=" + genre;
-    return;
+/* ============================================================
+   DROPDOWN THỂ LOẠI — chỉ mở khi click, không mở khi hover
+   Gắn vào nút "Thể loại" trong thanh menu
+============================================================ */
+function toggleDropdown(e) {
+    e.preventDefault();
+    e.stopPropagation(); // Ngăn sự kiện lan ra ngoài
+    const content = document.getElementById("dropdownContent");
+    const btn     = document.getElementById("dropbtnLink");
+    if (!content) return;
+    content.classList.toggle("open");
+    if (btn) btn.classList.toggle("open");
 }
 
-e.preventDefault();
-
-// lọc truyện
-mangas.forEach(manga => {
-
-let mangaGenres = manga.dataset.genre;
-
-if(genre === "all" || mangaGenres.includes(genre)){
-manga.style.display = "block";
-}else{
-manga.style.display = "none";
-}
-
+/* Đóng dropdown khi click ra ngoài vùng dropdown */
+document.addEventListener("click", function(e) {
+    const dropdown = document.getElementById("genreDropdown");
+    const content  = document.getElementById("dropdownContent");
+    const btn      = document.getElementById("dropbtnLink");
+    if (!dropdown || !content) return;
+    if (!dropdown.contains(e.target)) {
+        content.classList.remove("open");
+        if (btn) btn.classList.remove("open");
+    }
 });
 
+
+/* ============================================================
+   LỌC THỂ LOẠI — hiển thị/ẩn truyện theo thể loại
+   data-filter trên mỗi link trong dropdown
+   data-genre  trên mỗi .manga-link trong trang chủ
+============================================================ */
+const filterButtons = document.querySelectorAll(".dropdown-content a[data-filter]");
+const mangaLinks    = document.querySelectorAll(".manga-link");
+
+filterButtons.forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+        const genre = this.dataset.filter;
+
+        /* Nếu đang ở trang khác (không phải index) → chuyển về index kèm param */
+        const isIndex = window.location.pathname.includes("index.html")
+            || window.location.pathname === "/"
+            || window.location.pathname.endsWith("/");
+
+        if (!isIndex) {
+            window.location.href = "index.html?genre=" + genre;
+            return;
+        }
+
+        e.preventDefault();
+
+        /* Đóng dropdown sau khi chọn */
+        const content = document.getElementById("dropdownContent");
+        const dropBtn = document.getElementById("dropbtnLink");
+        if (content) content.classList.remove("open");
+        if (dropBtn) dropBtn.classList.remove("open");
+
+        /* Hiện/ẩn từng bộ truyện theo thể loại */
+        mangaLinks.forEach(function(manga) {
+            const g = manga.dataset.genre || "";
+            manga.style.display = (genre === "all" || g.includes(genre)) ? "block" : "none";
+        });
+    });
 });
 
+/* Tự động lọc khi trang load có URL param ?genre=xxx */
+window.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    const genre  = params.get("genre");
+    if (genre && genre !== "all") {
+        mangaLinks.forEach(function(manga) {
+            const g = manga.dataset.genre || "";
+            manga.style.display = g.includes(genre) ? "block" : "none";
+        });
+    }
 });
 
-const container = document.getElementById("chapterImages");
 
-if(container){
-
-const manga = container.dataset.manga;
-const chapter = container.dataset.chapter;
-const pages = container.dataset.pages;
-
-for(let i = 1; i <= pages; i++){
-
-const img = document.createElement("img");
-
-img.src = `./manga/${manga}/${chapter}/${i}.jpg`;
-
-container.appendChild(img);
-
-}
-
-}
-// ============================
-// TÌM TRUYỆN
-// ============================
-
+/* ============================================================
+   TÌM KIẾM TRUYỆN — lọc theo tên khi gõ vào ô search
+   Tìm kiếm live (keyup), không cần nhấn Enter
+============================================================ */
 const searchInput = document.getElementById("searchInput");
-const manga = document.querySelectorAll(".manga-link");
-
-if(searchInput){
-
-searchInput.addEventListener("keyup", function(){
-
-let keyword = searchInput.value.toLowerCase();
-
-mangas.forEach(function(manga){
-
-let title = manga.querySelector(".manga-title").textContent.toLowerCase();
-
-if(title.includes(keyword)){
-manga.style.display = "block";
-}else{
-manga.style.display = "none";
-}
-
-});
-
-});
-
-}
-const searchInpu = document.getElementById("searchInput");
-
 if (searchInput) {
-    searchInput.addEventListener("focus", function () {
-        if (!window.location.pathname.includes("index.html")) {
+    searchInput.addEventListener("keyup", function() {
+        const kw = this.value.toLowerCase();
+        mangaLinks.forEach(function(manga) {
+            const t = manga.querySelector(".manga-title");
+            if (!t) return;
+            manga.style.display = t.textContent.toLowerCase().includes(kw) ? "block" : "none";
+        });
+    });
+
+    /* Nếu đang ở trang khác, focus vào search sẽ chuyển về index */
+    searchInput.addEventListener("focus", function() {
+        const p = window.location.pathname;
+        if (!p.includes("index.html") && p !== "/" && !p.endsWith("/")) {
             window.location.href = "index.html";
         }
     });
 }
-const genreSelect = document.getElementById("genreSelect");
 
-if (genreSelect) {
-    genreSelect.addEventListener("change", function () {
 
-        let genre = genreSelect.value;
-
-        window.location.href = "index.html?genre=" + genre;
-
-    });
-}
-const filterButton = document.querySelectorAll(".dropdown-content a");
-const mang = document.querySelectorAll(".manga-link");
-
-filterButtons.forEach(btn => {
-
-btn.addEventListener("click", function(e){
-
-let genre = this.dataset.filter;
-
-// nếu không phải trang index → chuyển về index
-if(!window.location.pathname.includes("index.html")){
-    window.location.href = "index.html?genre=" + genre;
-    return;
+/* ============================================================
+   THEME TOGGLE — chuyển đổi chế độ sáng / tối
+   Lưu lựa chọn vào localStorage để nhớ khi tải lại trang
+============================================================ */
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+    const isLight = document.body.classList.contains("light-mode");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
 }
 
-e.preventDefault();
+/* Áp dụng theme đã lưu ngay khi trang load */
+(function applyTheme() {
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+    }
+})();
 
-// lọc truyện
-mangas.forEach(manga => {
 
-let mangaGenres = manga.dataset.genre;
+/* ============================================================
+   HIỆN THÔNG TIN USER ĐÃ ĐĂNG NHẬP
+   Thay nút "Đăng nhập / Đăng ký" bằng tên user + nút đăng xuất
+   Chạy trên mọi trang có header
+============================================================ */
+function showUser() {
+    const user      = localStorage.getItem("loggedUser");
+    const accountEl = document.getElementById("menuAccount");
+    if (!accountEl) return;
 
-if(genre === "all" || mangaGenres.includes(genre)){
-manga.style.display = "block";
-}else{
-manga.style.display = "none";
+    if (user) {
+        /* Cập nhật vùng account trên desktop */
+        accountEl.innerHTML =
+            '<span class="user-greeting">' + user + '</span>' +
+            '<button class="btn-logout" onclick="logout()">Dang xuat</button>';
+
+        /* Cập nhật vùng auth trong hamburger menu (mobile) */
+        const mobileAuth = document.getElementById("mobileAuthArea");
+        if (mobileAuth) {
+            mobileAuth.innerHTML =
+                '<span style="padding:12px 20px;color:#ff4c4c;font-weight:bold;font-size:14px;">' + user + '</span>' +
+                '<a href="#" onclick="logout()" class="btn-login-mobile" style="text-align:center;margin:8px 16px 12px;">Dang xuat</a>';
+        }
+    }
 }
 
-});
-
-});
-
-});
-/* ===== LOGIN REGISTER ===== */
-
-function openLogin(){
-
-closeAuth()
-
-document.getElementById("loginBox").style.display="block"
-
+/* Đăng xuất: xóa loggedUser và tải lại trang */
+function logout() {
+    localStorage.removeItem("loggedUser");
+    location.reload();
 }
 
-function openRegister(){
-
-closeAuth()
-
-document.getElementById("registerBox").style.display="block"
-
-}
-
-function closeAuth(){
-
-document.getElementById("loginBox").style.display="none"
-
-document.getElementById("registerBox").style.display="none"
-
-}
+/* Gọi ngay khi trang load để cập nhật header */
+showUser();
 
 
-/* REGISTER */
+/* ============================================================
+   LƯU LỊCH SỬ ĐỌC TRUYỆN
+   Gọi mỗi khi người dùng click vào một bộ truyện
+   Lưu tối đa 20 bộ gần nhất, bộ mới nhất lên đầu
+============================================================ */
+function saveHistory(title, img, link) {
+    let history = JSON.parse(localStorage.getItem("comicHistory")) || [];
 
-function register(){
+    /* Xóa nếu truyện đã tồn tại (để đưa lên đầu) */
+    history = history.filter(function(i) { return i.title !== title; });
 
-let user=document.getElementById("regUser").value
-let pass=document.getElementById("regPass").value
+    /* Thêm vào đầu danh sách */
+    history.unshift({ title: title, img: img, link: link });
 
-if(user=="" || pass==""){
+    /* Giới hạn 20 bộ gần nhất */
+    history = history.slice(0, 20);
 
-alert("Nhập đầy đủ thông tin")
-return
-
-}
-
-localStorage.setItem("user_"+user,pass)
-
-alert("Đăng ký thành công")
-
-closeAuth()
-
+    localStorage.setItem("comicHistory", JSON.stringify(history));
 }
 
 
-/* LOGIN */
+/* ============================================================
+   THEO DÕI TRUYỆN
+   Yêu cầu đăng nhập — lưu theo từng tài khoản riêng
+   Key: "followList_[tên tài khoản]"
+============================================================ */
+function followManga(title, img, link) {
+    const user = localStorage.getItem("loggedUser");
 
-function login(){
-
-let user=document.getElementById("loginUser").value
-let pass=document.getElementById("loginPass").value
-
-let saved=localStorage.getItem("user_"+user)
-
-if(saved==pass){
-
-localStorage.setItem("loggedUser",user)
-
-alert("Đăng nhập thành công")
-
-showUser()
-
-closeAuth()
-
-}else{
-
-alert("Sai tài khoản hoặc mật khẩu")
-
-}
-
-}
-
-
-/* HIỆN USER */
-
-function showUser(){
-
-let user=localStorage.getItem("loggedUser")
-
-if(user){
-
-document.getElementById("menuAccount").innerHTML=
-`👤 ${user} | <a href="#" onclick="logout()">Đăng xuất</a>`
-
-}
-
-}
-
-function logout(){
-
-localStorage.removeItem("loggedUser")
-
-location.reload()
-
-}
-
-showUser()
-// ===== THEO DÕI TRUYỆN =====
-
-function followManga(title,img,link){
-
-let follows = JSON.parse(localStorage.getItem("followList")) || []
-
-let exists = follows.find(m => m.title === title)
-
-if(!exists){
-
-follows.push({
-title:title,
-img:img,
-link:link
-})
-
-localStorage.setItem("followList",JSON.stringify(follows))
-
-alert("Đã theo dõi truyện")
-
-}else{
-
-alert("Truyện đã được theo dõi")
-
-}
-
-} 
-function saveHistory(title, img, link){
-
-let history = JSON.parse(localStorage.getItem("comicHistory")) || [];
-
-let comic = {
-title: title,
-img: img,
-link: link
-};
-
-history = history.filter(item => item.title !== title);
-
-history.unshift(comic);
-
-history = history.slice(0, 20);
-
-localStorage.setItem("comicHistory", JSON.stringify(history));
-
-}
-function toggleMenu(){
-    document.querySelector(".menu").classList.toggle("show");
+    /* Chưa đăng nhập → hỏi có muốn đến trang đăng nhập không */
+    if (!user) {
+        if (confirm("Ban can dang nhap de theo doi truyen. Den trang dang nhap?")) {
+            window.location.href = "./login.html";
+        }
+        return;
     }
 
-const menuToggle = document.querySelector(".menu-toggle");
-const menu = document.querySelector(".menu");
+    const key     = "followList_" + user;
+    let follows   = JSON.parse(localStorage.getItem(key)) || [];
 
-menuToggle.addEventListener("click", () => {
-    menu.classList.toggle("show");
-});
-function toggleSearch(){
-    const search = document.querySelector(".search");
-    search.classList.toggle("show");
+    /* Kiểm tra đã theo dõi chưa */
+    if (follows.find(function(m) { return m.title === title; })) {
+        alert("Truyen da duoc theo doi roi.");
+        return;
+    }
+
+    follows.push({ title: title, img: img, link: link });
+    localStorage.setItem(key, JSON.stringify(follows));
+    alert("Da them vao danh sach theo doi!");
 }
-const searchBox = document.querySelector(".search-box");
-const searchBtn = document.getElementById("searchBtn");
 
-searchBtn.onclick = function(){
-searchBox.classList.toggle("active");
+
+/* ============================================================
+   CHUYỂN CHAPTER — nút Trước / Sau và phím tắt ← →
+   Chỉ chạy trên trang chapter (URL khớp pattern chapterXbotruyenY.html)
+============================================================ */
+(function initChapter() {
+    const path  = window.location.pathname.split("/").pop();
+    const match = path.match(/(chapter\d+botruyen)(\d+)\.html/);
+    if (!match) return; /* Không phải trang chapter → dừng */
+
+    const baseName      = match[1];
+    const currentChapter = parseInt(match[2]);
+
+    /* Tổng số chapter của từng bộ truyện */
+    const totalMap = {
+        "chapter1botruyen": 2,  /* Sắp Xuất Ngũ */
+        "chapter2botruyen": 2,  /* Friend Zone */
+        "chapter3botruyen": 2,  /* Dandadan */
+        "chapter4botruyen": 2,  /* Bậc Thầy Thiết Kế */
+        "chapter5botruyen": 2,  /* Vùng Đất Sương Mù */
+    };
+    const total = totalMap[baseName] || 1;
+
+    /* Nút chương trước */
+    const prevBtn = document.getElementById("prevBtn");
+    if (prevBtn) {
+        prevBtn.onclick = function() {
+            if (currentChapter > 1)
+                window.location.href = baseName + (currentChapter - 1) + ".html";
+        };
+    }
+
+    /* Nút chương sau */
+    const nextBtn = document.getElementById("nextBtn");
+    if (nextBtn) {
+        nextBtn.onclick = function() {
+            if (currentChapter < total)
+                window.location.href = baseName + (currentChapter + 1) + ".html";
+        };
+    }
+
+    /* Phím tắt ← → để chuyển chapter */
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "ArrowLeft"  && currentChapter > 1)
+            window.location.href = baseName + (currentChapter - 1) + ".html";
+        if (e.key === "ArrowRight" && currentChapter < total)
+            window.location.href = baseName + (currentChapter + 1) + ".html";
+    });
+
+    /* Nút danh sách chapter (popup) */
+    const listBtn     = document.getElementById("listBtn");
+    const chapterList = document.getElementById("chapterList");
+    if (listBtn && chapterList) {
+        listBtn.onclick = function() {
+            chapterList.style.display =
+                chapterList.style.display === "block" ? "none" : "block";
+        };
+    }
+})();
+
+
+/* ============================================================
+   TẢI ẢNH CHAPTER TỰ ĐỘNG
+   Đọc data-manga, data-chapter, data-pages từ thẻ div
+   Tạo thẻ <img> cho từng trang: manga/[tên]/[chapter]/1.jpg ...
+============================================================ */
+const imgContainer = document.getElementById("chapterImages");
+if (imgContainer) {
+    const manga   = imgContainer.dataset.manga;
+    const chapter = imgContainer.dataset.chapter;
+    const pages   = parseInt(imgContainer.dataset.pages);
+
+    for (let i = 1; i <= pages; i++) {
+        const img = document.createElement("img");
+        img.src   = "./manga/" + manga + "/" + chapter + "/" + i + ".jpg";
+        img.alt   = "Trang " + i;
+        imgContainer.appendChild(img);
+    }
+}
+
+
+/* ============================================================
+   BÌNH LUẬN — thêm bình luận vào danh sách
+   Hiển thị ngay lập tức, không lưu vào server
+============================================================ */
+function addComment() {
+    const name = document.getElementById("nameInput")?.value.trim();
+    const text = document.getElementById("commentInput")?.value.trim();
+    if (!name || !text) return;
+
+    const div = document.createElement("div");
+    div.className = "comment";
+    div.innerHTML =
+        '<div class="comment-name">' + name + '</div>' +
+        '<div class="comment-text">' + text + '</div>';
+
+    /* Thêm bình luận mới lên đầu danh sách */
+    document.getElementById("commentList").prepend(div);
+
+    /* Xóa nội dung ô nhập sau khi gửi */
+    document.getElementById("commentInput").value = "";
 }

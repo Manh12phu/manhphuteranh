@@ -1,143 +1,75 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-<meta charset="UTF-8">
-<title>Truyện theo dõi</title>
-
-<link rel="stylesheet" href="./css/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theo doi - Library Comic</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
-
 <body>
 
-<!-- ================= HEADER ================= -->
 <header>
+    <a href="./index.html" class="logo">
+        <span class="logo-text">Library<span class="logo-accent">Comic</span></span>
+    </a>
 
-    <!-- Logo -->
-    <div class="logo">
-        library comic
-    </div>
+    <!-- Nút hamburger hiện trên mobile -->
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </button>
 
-    <!-- Menu bên trái -->
-    <nav class="menu">
+    <!-- Menu điều hướng chính -->
+    <nav class="menu" id="mainMenu">
+        <a href="./index.html">Trang chu</a>
+        <a href="./theodoi.html" class="active-page">Theo doi</a>
+        <a href="./lichsu.html">Lich su</a>
 
-        <a href="./index.html">Menu</a>
-<a href="./theodoi.html">Theo dõi</a>
-        <a href="#">Lịch sử</a>
+        <!-- Dropdown thể loại - chỉ mở khi click -->
+        <div class="dropdown" id="genreDropdown">
+            <a href="#" class="dropbtn" id="dropbtnLink" onclick="toggleDropdown(event)">The loai</a>
+            <div class="dropdown-content" id="dropdownContent">
+                <a href="index.html?genre=all">Tat ca</a>
+                <a href="index.html?genre=action">Hanh dong</a>
+                <a href="index.html?genre=adventure">Phieu luu</a>
+                <a href="index.html?genre=isekai">Isekai</a>
+                <a href="index.html?genre=romance">Romance</a>
+                <a href="index.html?genre=comedy">Hai</a>
+            </div>
+        </div>
 
-        <!-- Dropdown thể loại -->
-<div class="dropdown">
-
-<a href="#" class="dropbtn">Thể loại</a>
-
-<div class="dropdown-content">
-
-<a href="#" data-filter="all">Tất cả</a>
-<a href="#" data-filter="action">Hành động</a>
-<a href="#" data-filter="adventure">Phiêu lưu</a>
-<a href="#" data-filter="isekai">Isekai</a>
-<a href="#" data-filter="romance">Romance</a>
-<a href="#" data-filter="comedy">Hài</a>
-
-</div>
-</div>
-
-</div>
+        <!-- Nút đăng nhập/đăng ký trong menu mobile -->
+        <div class="menu-auth-mobile" id="mobileAuthArea">
+            <a href="./login.html" class="btn-login-mobile">Dang nhap</a>
+            <a href="./login.html?tab=register" class="btn-register-mobile">Dang ky</a>
+        </div>
     </nav>
 
     <!-- Thanh tìm kiếm -->
-<div class="search">
-<input type="text" id="searchInput" placeholder="Tìm truyện...">
-</div>
-    <!-- ===== NÚT BÓNG ĐÈN CHỈNH SÁNG ===== -->
-<div class="theme-toggle">
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Tim truyen...">
+    </div>
 
-<button id="lightBtn">💡</button>
+    <!-- Nút chuyển sáng/tối -->
+    <div class="theme-toggle">
+        <button onclick="toggleTheme()">&#9728;</button>
+    </div>
 
-</div>
-
-    <!-- Đăng nhập -->
-<div class="account" id="menuAccount">
-
-<a href="#" onclick="openRegister()">Đăng ký</a>
-<a href="#" onclick="openLogin()">Đăng nhập</a>
-
-</div>
-
+    <!-- Nút đăng nhập/đăng ký (desktop) -->
+    <div class="account" id="menuAccount">
+        <a href="./login.html?tab=register" class="btn-register">Dang ky</a>
+        <a href="./login.html" class="btn-login">Dang nhap</a>
+    </div>
 </header>
 
-
-<main>
-
-<h1>Truyện đang theo dõi</h1>
-
-<div class="manga-list" id="followList"></div>
-
-</main>
-
+<!-- Nội dung được render bởi theodoi.js (kiểm tra login trước) -->
+<div class="page-wrap" id="pageContent"></div>
 
 <footer>
-
-<p>© 2026 Anime Web Demo</p>
-
+    <p>&#169; 2026 LibraryComic</p>
 </footer>
 
-<script>
-
-let follows = JSON.parse(localStorage.getItem("followList")) || []
-
-let container = document.getElementById("followList")
-
-if(follows.length === 0){
-
-container.innerHTML = "<p>Bạn chưa theo dõi truyện nào.</p>"
-
-}
-
-function renderList(){
-
-container.innerHTML = ""
-
-follows.forEach(function(manga,index){
-
-let card = `
-<div class="manga-card follow-card">
-
-<a href="${manga.link}" class="manga-link">
-
-<img src="${manga.img}">
-
-<div class="manga-title">${manga.title}</div>
-
-</a>
-
-<button class="unfollow-btn" onclick="unfollow(${index})">
-❌
-</button>
-
-</div>
-`
-
-container.innerHTML += card
-
-})
-
-}
-
-function unfollow(index){
-
-follows.splice(index,1)
-
-localStorage.setItem("followList",JSON.stringify(follows))
-
-renderList()
-
-}
-
-renderList()
-</script>
-
+<script src="./js/script.js"></script>
+<!-- theodoi.js: kiểm tra login, render danh sách theo dõi -->
+<script src="./js/theodoi.js"></script>
 </body>
-
 </html>
